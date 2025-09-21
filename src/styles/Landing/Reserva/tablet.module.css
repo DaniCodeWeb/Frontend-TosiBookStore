@@ -1,0 +1,214 @@
+/* src/styles/ModalReservas/tablet.module.css */
+.modalRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.modalContent {
+  position: relative;
+  background: #ffffff;
+  border-radius: 0.75rem;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 2rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.hiddenContent {
+  transform: scale(0.95);
+  opacity: 0;
+}
+
+.closeButton {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  font-size: 1.25rem;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* --- panel izquierdo --- */
+.leftPanel {
+  flex: 1;
+  background: linear-gradient(to bottom, #9ca3af 0%, #3b82f6 50%, #facc15 100%);
+  padding: 2.5rem 2rem;
+}
+
+.logoBox img {
+  height: 3.25rem;
+  margin: 0 auto 1.75rem;
+  display: block;
+}
+
+.heading {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.subheading {
+  text-align: center;
+  font-size: 1rem;
+  color: #374151;
+  margin: 0.5rem 0 1.75rem;
+}
+
+/* libro seleccionado */
+.bookBox {
+  background: #ffffff;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.bookImageBox {
+  width: 4.5rem;
+  height: 6.75rem;
+  background: #e5e7eb;
+  flex-shrink: 0;
+}
+
+.bookImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bookTitle {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.bookAuthor {
+  font-size: 0.9375rem;
+  color: #6b7280;
+}
+
+.bookPrice {
+  font-weight: 600;
+  color: #f59e0b;
+}
+
+/* formulario */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #374151;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: 2px solid #3b82f6;
+}
+
+.submitButton {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: #ef4444;
+  color: #1f2937;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.submitButton:hover {
+  background: #dc2626;
+}
+
+.note {
+  font-size: 0.7rem;
+  color: #4b5563;
+  text-align: center;
+  margin-top: 0.85rem;
+}
+
+/* --- panel derecho --- */
+.rightPanel {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.9);
+  color: #ffffff;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.rightHeading {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #facc15;
+}
+
+.infoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.infoTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.infoText {
+  color: #d1d5db;
+  font-size: 0.9375rem;
+}
+
+.infoList {
+  list-style: disc;
+  padding-left: 1.25rem;
+  color: #d1d5db;
+  font-size: 0.9375rem;
+}
+
+.illustrationBox img {
+  max-width: 100%;
+  max-height: 14rem;
+  object-fit: contain;
+  margin: 0 auto;
+}

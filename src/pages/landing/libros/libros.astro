@@ -1,0 +1,88 @@
+---
+// File: src/pages/libros/lista-libros.astro
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { datosLibros } from '../../../data/libros/datosLibros';
+import ListaLibros from '../../../components/Libros/ListaLibros';
+---
+
+<MainLayout
+  titulo="Catálogo de Libros"
+  descripcion="Explora nuestro catálogo completo de libros. Literatura clásica y contemporánea, romance, poesía, infantiles y más. Encuentra tu próxima gran lectura."
+  palabrasClave="libros, literatura, romance, poesía, clásicos, infantiles, novela gráfica, catálogo, librería, TOSI"
+>
+  <ListaLibros 
+    client:load 
+    datosLibros={datosLibros} 
+  />
+</MainLayout>
+
+<script>
+  // Script para funcionalidades adicionales
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('Catálogo de Libros cargado');
+    
+    // Analítica o tracking si es necesario
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'page_view', {
+        page_title: 'Catálogo de Libros',
+        page_location: window.location.href
+      });
+    }
+    
+    // Funcionalidad para guardar filtros en localStorage si el usuario lo desea
+    const guardarFiltrosEnSession = () => {
+      const categoriaSelect = document.getElementById('categoria') as HTMLSelectElement;
+      const ordenSelect = document.getElementById('orden') as HTMLSelectElement;
+      
+      if (categoriaSelect && ordenSelect) {
+        const filtros = {
+          categoria: categoriaSelect.value,
+          orden: ordenSelect.value,
+          timestamp: Date.now()
+        };
+        
+        // Solo guardamos en sessionStorage por ser más ligero que localStorage
+        try {
+          sessionStorage.setItem('filtrosLibros', JSON.stringify(filtros));
+        } catch (e) {
+          console.warn('No se pudieron guardar los filtros en sessionStorage');
+        }
+      }
+    };
+    
+    // Escuchar cambios en los filtros para guardarlos
+    setTimeout(() => {
+      const selects = document.querySelectorAll('select[id]');
+      selects.forEach(select => {
+        select.addEventListener('change', guardarFiltrosEnSession);
+      });
+    }, 1000); // Esperamos a que el componente React se monte
+    
+    // Funcionalidad para scroll suave (si hay enlaces de anclaje)
+    const enlaces = document.querySelectorAll('a[href^="#"]') as NodeListOf<HTMLAnchorElement>;
+    enlaces.forEach((enlace: HTMLAnchorElement) => {
+      enlace.addEventListener('click', (e: Event) => {
+        e.preventDefault();
+        const href = enlace.getAttribute('href');
+        if (href) {
+          const objetivo = document.querySelector(href);
+          if (objetivo) {
+            objetivo.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+    
+    // Manejo de teclas para accesibilidad
+    document.addEventListener('keydown', (e: KeyboardEvent) => {
+      // Acceso rápido al buscador con Ctrl+F o Cmd+F (personalizado)
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        const categoriaSelect = document.getElementById('categoria') as HTMLSelectElement;
+        if (categoriaSelect) {
+          categoriaSelect.focus();
+        }
+      }
+    });
+  });
+</script>

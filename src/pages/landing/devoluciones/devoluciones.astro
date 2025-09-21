@@ -1,0 +1,24 @@
+---
+// File: src/pages/landing/devolciones/politicaDevolciones.astro
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { datosDevoluciones } from '../../../data/devoluciones/datosDevoluciones';
+import PoliticaDevoluciones from '../../../components/Devoluciones/PoliticaDevoluciones';
+---
+
+<MainLayout 
+  titulo="Política de Devoluciones"
+  descripcion="Conoce nuestra política de devoluciones y cambios. Todas las ventas son finales."
+  palabrasClave="política devoluciones, cambios, ventas finales, TOSI"
+>
+  <PoliticaDevoluciones 
+    client:load 
+    infoDevoluciones={datosDevoluciones}
+  />
+</MainLayout>
+
+<script>
+  // Script para funcionalidades adicionales si las necesitas
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('Política de devoluciones cargada');
+  });
+</script>

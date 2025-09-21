@@ -1,0 +1,359 @@
+---
+// src/pages/administracion/index.astro
+import AdminLayout from '../../layouts/AdminLayout.astro';
+
+// React/Astro Components - These will be hydrated on client
+import DashboardMain from '../../components/Admin/Dashboard/DashboardMain';
+import Topbar from '../../components/Admin/Dashboard/Topbar';
+import Sidebar from '../../components/Admin/Dashboard/Sidebar';
+import Footer from '../../components/Admin/Dashboard/Footer.astro';
+
+// Page configuration
+const pageConfig = {
+  title: "Panel de control",
+  description: "Dashboard administrativo principal",
+  currentPath: "/administracion/",
+  mainPage: "dashboard",
+  page: "index"
+};
+
+// SEO configuration
+const seoConfig = {
+  titulo: pageConfig.title,
+  descripcion: pageConfig.description,
+  sinIndex: true, // Admin pages should not be indexed
+  themeColor: "#007bff"
+};
+
+// Declare global for TypeScript
+declare global {
+  interface Window {
+    toggleAdminSidebar: () => void;
+  }
+}
+---
+
+<AdminLayout {...seoConfig}>
+  <!-- External stylesheets -->
+  <Fragment slot="head">
+    <!-- ApexCharts CSS - VERSIÓN UNIFICADA SIN INTEGRITY -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/apexcharts@3.44.0/dist/apexcharts.css"
+      crossorigin="anonymous"
+    />
+    
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+  </Fragment>
+
+  <!-- App Wrapper with data attributes for component detection -->
+  <div class="app-wrapper dashboard-layout" data-admin-component="wrapper">
+    
+    <!-- Top Navigation Bar - CLIENT SIDE HYDRATED -->
+    <div data-admin-component="topbar">
+      <Topbar client:load />
+    </div>
+
+    <!-- Layout Container -->
+    <div class="admin-layout-container">
+      <!-- Sidebar Navigation - CLIENT SIDE HYDRATED -->
+      <aside data-admin-component="sidebar" class="admin-sidebar">
+        <Sidebar 
+          client:load
+          mainPage={pageConfig.mainPage}
+          page={pageConfig.page}
+          currentPath={pageConfig.currentPath}
+          isVisible={false}
+        />
+      </aside>
+
+      <!-- Main Dashboard Content - CLIENT SIDE HYDRATED -->
+      <main data-admin-component="main" class="admin-main">
+        <DashboardMain 
+          client:load
+          title={pageConfig.title}
+          currentPage={pageConfig.page}
+        />
+      </main>
+    </div>
+
+    <!-- Footer - This is an Astro component, no client:load needed -->
+    <div data-admin-component="footer" class="admin-footer">
+      <Footer />
+    </div>
+  </div>
+
+  <!-- External Scripts -->
+  <Fragment slot="scripts">
+    <!-- SortableJS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"
+      integrity="sha256-ipiJrswvAR4VAx/th+6zWsdeYmVae0iJuiR+6OqHJHQ="
+      crossorigin="anonymous"
+    ></script>
+    
+    <!-- ApexCharts JS - VERSIÓN UNIFICADA SIN INTEGRITY -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/apexcharts@3.44.0/dist/apexcharts.min.js"
+      crossorigin="anonymous"
+    ></script>
+    
+    <!-- App Integration Script -->
+    <script>
+      import '../../scripts/admin/app.ts';
+    </script>
+  </Fragment>
+
+  <!-- Custom styles for this page -->
+  <style>
+    /* Global dashboard styles */
+    .dashboard-layout {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      color: #212529;
+      background-color: #f8f9fa;
+    }
+
+    .app-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-layout-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .admin-sidebar {
+      flex-shrink: 0;
+      width: 250px;
+      background: #fff;
+      border-right: 1px solid #dee2e6;
+      transition: all 0.3s ease;
+    }
+
+    .admin-main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      background: #f8f9fa;
+    }
+
+    .admin-footer {
+      border-top: 1px solid #dee2e6;
+      background: #fff;
+    }
+
+    /* Reset básico */
+    * {
+      box-sizing: border-box;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Utilities */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Loading animation */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Focus styles */
+    .focus-visible {
+      outline: 2px solid #007bff;
+      outline-offset: 2px;
+    }
+
+    /* Loading states - Show loading indicator while components hydrate */
+    .admin-sidebar:not(.loaded),
+    .admin-main:not(.loaded) {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .admin-sidebar.loaded,
+    .admin-main.loaded {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Loading spinner for components */
+    .admin-sidebar:not(.loaded)::after,
+    .admin-main:not(.loaded)::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 40px;
+      height: 40px;
+      margin: -20px 0 0 -20px;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #007bff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      z-index: 1000;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .admin-layout-container {
+        flex-direction: column;
+      }
+
+      .admin-sidebar {
+        width: 100%;
+        position: fixed;
+        top: 60px; /* Height of topbar */
+        left: -100%;
+        height: calc(100vh - 60px);
+        z-index: 1000;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+      }
+
+      .admin-sidebar.active {
+        left: 0;
+        transform: translateX(0);
+      }
+
+      .admin-main {
+        margin-top: 0;
+        padding: 0.75rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .admin-main {
+        padding: 0.5rem;
+      }
+    }
+
+    /* Dark mode support */
+    @media (prefers-color-scheme: dark) {
+      .admin-sidebar,
+      .admin-footer {
+        background: #1a1a1a;
+        border-color: #333;
+        color: #fff;
+      }
+
+      .admin-main {
+        background: #0d1117;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      .admin-sidebar,
+      .admin-footer {
+        display: none;
+      }
+
+      .admin-main {
+        margin: 0;
+        padding: 0;
+        background: white;
+      }
+    }
+
+    /* Accessibility improvements */
+    .admin-sidebar:focus-within,
+    .admin-main:focus-within {
+      outline: 2px solid #007bff;
+      outline-offset: -2px;
+    }
+  </style>
+
+  <!-- Page-specific scripts -->
+  <!-- ❌ ELIMINADO: Script duplicado de ApexCharts -->
+  <script>
+    // Dashboard page initialization
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Admin Dashboard Index Page loaded');
+      
+      // Add loaded class to components after they mount
+      // Increased timeout to allow for component hydration
+      setTimeout(() => {
+        const sidebar = document.querySelector('.admin-sidebar');
+        const main = document.querySelector('.admin-main');
+        
+        if (sidebar) sidebar.classList.add('loaded');
+        if (main) main.classList.add('loaded');
+      }, 1000); // Increased from 500ms to 1000ms
+    });
+
+    // Handle sidebar toggle for mobile
+    function toggleSidebar() {
+      const sidebar = document.querySelector('.admin-sidebar');
+      if (sidebar) {
+        sidebar.classList.toggle('active');
+      }
+    }
+
+    // Global sidebar toggle function
+    window.toggleAdminSidebar = toggleSidebar;
+
+    // Handle escape key to close sidebar on mobile
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const sidebar = document.querySelector('.admin-sidebar');
+        if (sidebar && sidebar.classList.contains('active')) {
+          sidebar.classList.remove('active');
+        }
+      }
+    });
+
+    // Handle click outside to close sidebar with proper sidebar visibility control
+    document.addEventListener('click', function(e) {
+      const sidebar = document.querySelector('.admin-sidebar');
+      const topbar = document.querySelector('[data-admin-component="topbar"]');
+      
+      // Cast e.target to Element for proper type checking
+      const target = e.target as Element;
+      
+      if (window.innerWidth <= 992 && 
+          sidebar && 
+          sidebar.classList.contains('active') &&
+          !sidebar.contains(target) &&
+          topbar && !topbar.contains(target)) {
+        sidebar.classList.remove('active');
+      }
+    });
+
+    // Listen for component hydration completion
+    document.addEventListener('astro:page-load', function() {
+      console.log('Astro page loaded - components should be hydrated');
+      
+      // Force update loading states
+      setTimeout(() => {
+        const components = document.querySelectorAll('[data-admin-component]');
+        components.forEach(component => {
+          component.classList.add('loaded');
+        });
+      }, 500);
+    });
+  </script>
+</AdminLayout>

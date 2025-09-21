@@ -1,0 +1,426 @@
+/* Variables específicas para tablet */
+:root {
+  --espaciado-seccion-tablet: 2rem;
+  --espaciado-contenedor-tablet: 1rem;
+  --radio-bordes-tablet: 0.75rem;
+  --sombra-tarjeta-tablet: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --espaciado-interno-tablet: 2rem;
+  --tamaño-titulo-tablet: 2rem;
+  --tamaño-subtitulo-tablet: 1.75rem;
+  --tamaño-descripcion-tablet: 1rem;
+  --ancho-imagen-tablet: 320px;
+  --alto-imagen-tablet: 240px;
+}
+
+/* Sección principal */
+.seccion {
+  padding: var(--espaciado-seccion-tablet) var(--espaciado-contenedor-tablet);
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  min-height: 90vh;
+}
+
+.contenedor {
+  max-width: 70rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Botón de volver */
+.contenedorBoton {
+  margin-bottom: 1.5rem;
+}
+
+.botonVolver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background-color: #475569;
+  color: white;
+  border: none;
+  border-radius: var(--radio-bordes-tablet);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.botonVolver:hover {
+  background-color: #334155;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 12px -3px rgba(0, 0, 0, 0.2);
+}
+
+.botonVolver:focus {
+  outline: none;
+  outline: 2px solid blue; /* Similar a ring */
+  margin: 2px; /* Similar a ring-offset */
+}
+
+.iconoVolver {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+.textoVolver {
+  font-size: 0.9rem;
+}
+
+/* Título principal */
+.titulo {
+  font-size: var(--tamaño-titulo-tablet);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: #1e293b;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Tarjeta principal */
+.tarjeta {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: var(--radio-bordes-tablet);
+  box-shadow: var(--sombra-tarjeta-tablet);
+  overflow: hidden;
+  width: 95%;
+  margin: 0 auto;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  position: relative;
+}
+
+.tarjeta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ef4444 0%, #f97316 25%, #eab308 50%, #22c55e 75%, #3b82f6 100%);
+}
+
+.contenidoTarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Contenedor de imagen (arriba en tablet) */
+.contenedorImagen {
+  width: 100%;
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaciado-interno-tablet);
+  order: 1;
+  position: relative;
+}
+
+.contenedorImagen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23fecaca' fill-opacity='0.2'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+  opacity: 0.5;
+}
+
+.imagen {
+  border-radius: var(--radio-bordes-tablet);
+  object-fit: cover;
+  width: var(--ancho-imagen-tablet);
+  height: var(--alto-imagen-tablet);
+  transition: all 0.4s ease;
+  box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.imagen:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Contenedor de texto (abajo en tablet) */
+.contenedorTexto {
+  width: 100%;
+  padding: var(--espaciado-interno-tablet);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  order: 2;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.9) 100%);
+}
+
+/* Etiqueta de estado */
+.etiqueta {
+  display: inline-block;
+  padding: 0.625rem 1.25rem;
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #991b1b;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 auto 1.25rem;
+  border: 1px solid #fca5a5;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Subtítulo */
+.subtitulo {
+  font-size: var(--tamaño-subtitulo-tablet);
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 1.25rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Descripción */
+.descripcion {
+  font-size: var(--tamaño-descripcion-tablet);
+  color: #475569;
+  line-height: 1.75;
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+}
+
+/* Contenido adicional */
+.contenidoAdicional {
+  margin-top: 1.5rem;
+  max-width: 600px;
+}
+
+.puntoImportante {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-radius: var(--radio-bordes-tablet);
+  border-left: 4px solid #f59e0b;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.iconoAdvertencia {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: #d97706;
+  flex-shrink: 0;
+}
+
+.textoImportante {
+  font-size: 0.9rem;
+  color: #92400e;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Efectos de hover */
+.tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Respetar preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .imagen,
+  .tarjeta,
+  .botonVolver {
+    transition: none;
+  }
+  
+  .imagen:hover,
+  .tarjeta:hover,
+  .botonVolver:hover {
+    transform: none;
+  }
+}
+
+/* Responsive específico para tablets grandes */
+@media (min-width: 900px) and (max-width: 1023px) {
+  .contenidoTarjeta {
+    flex-direction: row-reverse;
+  }
+  
+  .contenedorImagen {
+    width: 45%;
+    order: 2;
+  }
+  
+  .contenedorTexto {
+    width: 55%;
+    order: 1;
+  }
+  
+  :root {
+    --ancho-imagen-tablet: 280px;
+    --alto-imagen-tablet: 210px;
+  }
+}/* File: src/styles/PoliticaDevoluciones/tablet.module.css */
+
+/* Variables específicas para tablet */
+:root {
+  --espaciado-seccion-tablet: 2rem;
+  --espaciado-contenedor-tablet: 1rem;
+  --radio-bordes-tablet: 0.5rem;
+  --sombra-tarjeta-tablet: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --espaciado-interno-tablet: 1.5rem;
+  --tamaño-titulo-tablet: 1.75rem;
+  --tamaño-subtitulo-tablet: 1.75rem;
+  --tamaño-descripcion-tablet: 1rem;
+  --ancho-imagen-tablet: 320px;
+  --alto-imagen-tablet: 240px;
+}
+
+/* Sección principal */
+.seccion {
+  padding: var(--espaciado-seccion-tablet) var(--espaciado-contenedor-tablet);
+  background-color: #f9fafb;
+  min-height: 85vh;
+}
+
+.contenedor {
+  max-width: 64rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Título principal */
+.titulo {
+  font-size: var(--tamaño-titulo-tablet);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #1f2937;
+}
+
+/* Tarjeta principal */
+.tarjeta {
+  background-color: white;
+  border-radius: var(--radio-bordes-tablet);
+  box-shadow: var(--sombra-tarjeta-tablet);
+  overflow: hidden;
+  width: 95%;
+  margin: 0 auto;
+}
+
+.contenidoTarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Contenedor de imagen (arriba en tablet) */
+.contenedorImagen {
+  width: 100%;
+  background-color: #fef2f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaciado-interno-tablet);
+  order: 1;
+}
+
+.imagen {
+  border-radius: var(--radio-bordes-tablet);
+  object-fit: cover;
+  width: var(--ancho-imagen-tablet);
+  height: var(--alto-imagen-tablet);
+  transition: transform 0.3s ease-in-out;
+}
+
+.imagen:hover {
+  transform: scale(1.02);
+}
+
+/* Contenedor de texto (abajo en tablet) */
+.contenedorTexto {
+  width: 100%;
+  padding: var(--espaciado-interno-tablet);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  order: 2;
+}
+
+/* Etiqueta de estado */
+.etiqueta {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+/* Subtítulo */
+.subtitulo {
+  font-size: var(--tamaño-subtitulo-tablet);
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+/* Descripción */
+.descripcion {
+  font-size: var(--tamaño-descripcion-tablet);
+  color: #4b5563;
+  line-height: 1.75;
+  max-width: 600px;
+}
+
+/* Efectos de hover */
+.tarjeta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Respetar preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .imagen,
+  .tarjeta {
+    transition: none;
+  }
+  
+  .imagen:hover,
+  .tarjeta:hover {
+    transform: none;
+  }
+}
+
+/* Responsive específico para tablets grandes */
+@media (min-width: 900px) and (max-width: 1023px) {
+  .contenidoTarjeta {
+    flex-direction: row-reverse;
+  }
+  
+  .contenedorImagen {
+    width: 45%;
+    order: 2;
+  }
+  
+  .contenedorTexto {
+    width: 55%;
+    order: 1;
+  }
+  
+  :root {
+    --ancho-imagen-tablet: 280px;
+    --alto-imagen-tablet: 210px;
+  }
+}

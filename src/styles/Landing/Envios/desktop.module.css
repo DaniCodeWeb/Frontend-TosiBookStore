@@ -1,0 +1,537 @@
+/* src/styles/Landing/Envios/desktop.module.css */
+
+.seccion {
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  min-height: 100vh;
+}
+
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.titulo {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #1e293b;
+  text-align: center;
+  margin-bottom: 3rem;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #1e293b 0%, #3b82f6 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Card Principal */
+.cardPrincipal {
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  margin-bottom: 3rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.cardPrincipal:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+.contenidoCard {
+  padding: 3rem;
+}
+
+.contenidoCardFlex {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Imagen */
+.contenedorImagen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.contenedorImagen::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+  border-radius: 1rem;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+.imagenEnvio {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.imagenEnvio:hover {
+  transform: scale(1.05);
+}
+
+/* Contenido de texto */
+.contenidoTexto {
+  flex: 1;
+}
+
+.subtitulo {
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.descripcion {
+  font-size: 1.25rem;
+  color: #64748b;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+/* Tiempos de entrega */
+.seccionTiempos {
+  margin-bottom: 2.5rem;
+}
+
+.tituloTiempos {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 1.5rem;
+}
+
+.listaTiempos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.itemTiempo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-radius: 1rem;
+  border-left: 5px solid #3b82f6;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.itemTiempo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.itemTiempo:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  color: white;
+}
+
+.itemTiempo:hover::before {
+  opacity: 1;
+}
+
+.region {
+  font-weight: 500;
+  font-size: 1.125rem;
+  transition: color 0.3s ease;
+}
+
+.tiempo {
+  font-weight: 600;
+  font-size: 1.125rem;
+  transition: color 0.3s ease;
+}
+
+.itemTiempo:hover .region,
+.itemTiempo:hover .tiempo {
+  color: white;
+}
+
+/* Envío gratis */
+.seccionEnvioGratis {
+  margin-bottom: 2.5rem;
+}
+
+.contenidoEnvioGratis {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 1.25rem;
+  color: white;
+  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.contenidoEnvioGratis::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: rotate(45deg);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+  100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+}
+
+.iconoEnvioGratis {
+  flex-shrink: 0;
+}
+
+.svgIcono {
+  width: 3rem;
+  height: 3rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.textoEnvioGratis {
+  flex: 1;
+}
+
+.tituloEnvioGratis {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.descripcionEnvioGratis {
+  font-size: 1.125rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Seguimiento */
+.seccionSeguimiento {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-radius: 1.25rem;
+  border: 2px solid #fbbf24;
+  box-shadow: 0 4px 6px -1px rgba(251, 191, 36, 0.1);
+}
+
+.iconoSeguimiento {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #d97706;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.textoSeguimiento {
+  font-size: 1.125rem;
+  color: #92400e;
+  line-height: 1.7;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Sección de rastreo */
+.seccionRastreo {
+  margin-bottom: 3rem;
+}
+
+.tituloRastreo {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #1e293b;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.tituloRastreo::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-radius: 2px;
+}
+
+.contenedorRastreo {
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.cardRastreo {
+  padding: 3rem;
+}
+
+.listaRastreo {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+}
+
+.pasoRastreo {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+
+.pasoRastreo:hover {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.numeroPaso {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  box-shadow: 0 8px 15px -3px rgba(59, 130, 246, 0.3);
+  position: relative;
+}
+
+.numeroPaso::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.pasoRastreo:hover .numeroPaso::before {
+  opacity: 0.2;
+}
+
+.descripcionPaso {
+  flex: 1;
+  font-size: 1.125rem;
+  color: #475569;
+  line-height: 1.7;
+  margin: 0;
+  padding-top: 0.75rem;
+}
+
+/* Sección de contacto */
+.seccionContacto {
+  text-align: center;
+  background: white;
+  padding: 4rem 3rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.seccionContacto::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 50%, #06b6d4 100%);
+}
+
+.tituloContacto {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.descripcionContacto {
+  font-size: 1.25rem;
+  color: #64748b;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.botonContacto {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  text-decoration: none;
+  padding: 1.25rem 2.5rem;
+  border-radius: 1.25rem;
+  font-weight: 500;
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.botonContacto::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+  z-index: 1;
+}
+
+.botonContacto:hover::before {
+  left: 100%;
+}
+
+.botonContacto:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.4);
+}
+
+.botonContacto:active {
+  transform: translateY(-2px);
+}
+
+.iconoContacto {
+  width: 1.5rem;
+  height: 1.5rem;
+  transition: transform 0.3s ease;
+  z-index: 2;
+  position: relative;
+}
+
+.botonContacto:hover .iconoContacto {
+  transform: translateX(4px);
+}
+
+/* Animaciones adicionales */
+@media (prefers-reduced-motion: no-preference) {
+  .cardPrincipal,
+  .contenedorRastreo,
+  .seccionContacto {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .itemTiempo:nth-child(1) { animation-delay: 0.1s; }
+  .itemTiempo:nth-child(2) { animation-delay: 0.2s; }
+  .itemTiempo:nth-child(3) { animation-delay: 0.3s; }
+  .itemTiempo:nth-child(4) { animation-delay: 0.4s; }
+
+  .pasoRastreo:nth-child(1) { animation-delay: 0.1s; }
+  .pasoRastreo:nth-child(2) { animation-delay: 0.2s; }
+  .pasoRastreo:nth-child(3) { animation-delay: 0.3s; }
+  .pasoRastreo:nth-child(4) { animation-delay: 0.4s; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Efectos de scroll suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Media queries para pantallas muy grandes */
+@media (min-width: 1400px) {
+  .contenedor {
+    max-width: 1400px;
+  }
+  
+  .contenidoCardFlex {
+    gap: 4rem;
+  }
+  
+  .titulo {
+    font-size: 3.5rem;
+  }
+  
+  .subtitulo {
+    font-size: 2.5rem;
+  }
+}
+
+/* Accesibilidad - Reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .botonContacto:hover,
+  .cardPrincipal:hover,
+  .itemTiempo:hover,
+  .pasoRastreo:hover {
+    transform: none;
+  }
+}
+
+/* Focus styles para accesibilidad */
+.botonContacto:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 4px;
+}

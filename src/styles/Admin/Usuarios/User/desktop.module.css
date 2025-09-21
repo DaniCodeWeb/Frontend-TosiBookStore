@@ -1,0 +1,246 @@
+/* styles/admin/users/escritorio.module.css */
+:root {
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 80px; /* CONSISTENTE con DashboardMain */
+  --topbar-height: 60px;
+  --primary-color: #007bff;
+  --primary-dark: #0056b3;
+  --secondary-color: #6610f2;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --info-color: #17a2b8;
+  --light-color: #f8f9fa;
+  --dark-color: #343a40;
+  --border-color: #dee2e6;
+  --shadow-light: 0 2px 4px rgba(0,0,0,0.1);
+  --shadow-medium: 0 4px 12px rgba(0,0,0,0.15);
+  --shadow-heavy: 0 8px 25px rgba(0,0,0,0.2);
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* MISMA TRANSICIÓN QUE MAIN */
+  --border-radius: 12px;
+  --border-radius-small: 8px;
+}
+
+.container {
+  width: 100%;
+  max-width: none;
+}
+
+/* Tarjeta de filtros */
+.filtersCard {
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  transition: box-shadow 0.15s ease-in-out;
+}
+
+.filtersCard:hover {
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+}
+
+.filtersRow {
+  align-items: end;
+  margin: 0;
+}
+
+.searchCol {
+  padding-right: 0.75rem;
+}
+
+.filterCol {
+  padding-right: 0.75rem;
+}
+
+.applyCol {
+  padding-right: 0;
+}
+
+.searchCol .input-group {
+  display: flex;
+  width: 100%;
+}
+
+.searchCol .input-group input {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: 0;
+}
+
+.searchCol .input-group button {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 1px solid #ced4da;
+  padding: 0.375rem 0.75rem;
+  min-width: 50px;
+}
+
+.searchCol .input-group button:hover {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+}
+
+/* Tarjeta de tabla */
+.tableCard {
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  overflow: hidden;
+}
+
+.tableContainer {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.table {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+}
+
+.table thead th {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+  color: #495057;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0.75rem;
+  vertical-align: middle;
+}
+
+.table tbody td {
+  padding: 0.75rem;
+  vertical-align: middle;
+  border-top: 1px solid #dee2e6;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+  transition: background-color 0.15s ease-in-out;
+}
+
+/* Botones de acción */
+.table .btn-group {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.table .btn-group .btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1;
+  border-radius: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  transition: all 0.15s ease-in-out;
+}
+
+.table .btn-group .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.15);
+}
+
+.table .btn-group .btn i {
+  font-size: 0.875rem;
+}
+
+/* Badges */
+.table .badge {
+  font-size: 0.75rem;
+  padding: 0.35em 0.65em;
+  font-weight: 500;
+  border-radius: 0.375rem;
+}
+
+/* Responsive adjustments for desktop */
+@media (min-width: 1200px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  
+  .filtersRow {
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+  }
+  
+  .searchCol,
+  .filterCol,
+  .applyCol {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.filtersCard,
+.tableCard {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Estados de carga */
+.table tbody tr.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Personalización de scrollbar para webkit */
+.tableContainer::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tableContainer::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.tableContainer::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.tableContainer::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Estilos para cuando no hay datos */
+.table tbody td[colspan] {
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  padding: 2rem;
+}
+
+/* Mejoras de accesibilidad */
+.table tbody tr:focus-within {
+  outline: 2px solid #0d6efd;
+  outline-offset: -2px;
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Estilos específicos para filtros */
+.filtersCard .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  padding: 1rem 1.25rem;
+}

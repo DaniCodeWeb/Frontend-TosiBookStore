@@ -1,0 +1,563 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Novedades from '../components/lading/Novedades/Novedades.astro';
+import Preventas from '@/components/lading/Preventas/Preventas.astro';
+import Categorias from "../components/lading/Categoria/Categorias.astro";
+import Contactos from '../components/Contactos/Contactos.astro';
+import styles from '../styles/index.module.css';
+import HeroSection from '@/components/lading/Portada/Carrusel/HeroSection.astro';
+import BookSearchSection from '@/components/lading/Libros/BookSearchSection.astro';
+import Testimonials from '@/components/lading/Testimonios/Testimonials.astro';
+---
+
+<MainLayout titulo="Inicio">
+  <div class={styles.mainContainer}>
+    <!-- Hero Section -->
+    <div 
+      id="inicio" 
+      class={styles.heroWrapper} 
+      data-aos="slide-down" 
+      data-aos-duration="1200"
+      data-aos-easing="ease-out-back"
+      data-aos-delay="100"
+    >
+      <HeroSection />
+    </div>
+
+    <!-- Separador con cita literaria -->
+    <div 
+      class="quote-divider"
+      data-aos="fade-up" 
+      data-aos-duration="800"
+      data-aos-delay="150"
+    >
+      <div class="quote-container">
+        <div class="quote-icon">📚</div>
+        <p class="quote-text">"Un libro es un sueño que tienes en tus manos"</p>
+        <span class="quote-author">- Neil Gaiman</span>
+      </div>
+    </div>
+
+    <!-- Book Search Section -->
+    <div 
+      id="libros" 
+      class={styles.heroWrapper} 
+      data-aos="flip-up" 
+      data-aos-duration="1000" 
+      data-aos-easing="ease-in-out"
+      data-aos-delay="200"
+    >
+      <BookSearchSection />
+    </div>
+    <!-- Separador con estadísticas -->
+    <div 
+      class="stats-divider"
+      data-aos="zoom-in" 
+      data-aos-duration="900"
+      data-aos-delay="100"
+    >
+      <div class="stats-container">
+        <div class="stat-item">
+          <div class="stat-number">1000+</div>
+          <div class="stat-label">Libros disponibles</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Muchisimos</div>
+          <div class="stat-label">Clientes satisfechos</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Los mejores</div>
+          <div class="stat-label">Géneros literarios</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Novedades Section -->
+    <div 
+      id="novedades" 
+      class={styles.sectionFadeIn} 
+      data-aos="fade-right" 
+      data-aos-duration="900"
+      data-aos-easing="ease-out-cubic"
+      data-aos-delay="150"
+    >
+      <Novedades />
+    </div>
+
+    <!-- Separador con libros flotantes -->
+    <div 
+      class="floating-books-divider"
+      data-aos="fade-in" 
+      data-aos-duration="1200"
+      data-aos-delay="200"
+    >
+      <div class="floating-books">
+        <div class="book book-1">📖</div>
+        <div class="book book-2">📚</div>
+        <div class="book book-3">📘</div>
+        <div class="book book-4">📖</div>
+
+      </div>
+    </div>
+
+    <!-- Categorías Section -->
+    <div 
+      id="categorias" 
+      class={styles.sectionFadeIn} 
+      data-aos="fade-left" 
+      data-aos-duration="900"
+      data-aos-easing="ease-out-cubic"
+      data-aos-delay="200"
+    >
+      <Categorias />
+    </div>
+
+    <!-- Preventas Section -->
+    <div 
+      id="preventas" 
+      class={styles.sectionFadeIn} 
+      data-aos="zoom-in-up" 
+      data-aos-duration="800"
+      data-aos-easing="ease-out-back"
+      data-aos-delay="250"
+    >
+      <Preventas />
+    </div>
+
+    <!-- Separador con banner promocional -->
+    <div 
+      class="promo-banner"
+      data-aos="slide-up" 
+      data-aos-duration="800"
+      data-aos-delay="150"
+    >
+      <div class="promo-content">
+        <div class="promo-icon">🎯</div>
+        <div class="promo-text">
+          <h3>¡Oferta Especial!</h3>
+          <p>Descuento del 20% en preventas este mes</p>
+        </div>
+        <div class="promo-cta">
+          <button class="promo-button">Ver Ofertas</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Testimonios Section -->
+    <div 
+      id="testimonios" 
+      class={styles.testimonios} 
+      data-aos="fade-up" 
+      data-aos-duration="1100"
+      data-aos-easing="ease-out-quart"
+      data-aos-delay="300"
+    >
+      <Testimonials />
+    </div>
+
+    <!-- Contactos Section -->
+    <div 
+      id="contactos" 
+      class={styles.contactos} 
+      data-aos="fade-in" 
+      data-aos-duration="1000"
+      data-aos-easing="ease-out"
+      data-aos-delay="350"
+    >
+      <div class="w-full h-full max-w-8xl mx-4 text-center">
+        <Contactos />
+      </div>
+    </div>
+  </div>
+</MainLayout>
+
+<style>
+  /* Separador con cita literaria */
+  .quote-divider {
+    padding: 60px 20px;
+    background-color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-divider::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1' fill-rule='nonzero'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    opacity: 0.05;
+    animation: float 20s infinite linear;
+  }
+
+  .quote-container {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .quote-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+  }
+
+  .quote-text {
+    font-size: 1.8rem;
+    font-style: italic;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .quote-author {
+    font-size: 1.1rem;
+    color: #7f8c8d;
+    font-weight: 500;
+  }
+
+  /* Separador con estadísticas */
+  .stats-divider {
+    padding: 80px 20px;
+    background: linear-gradient(45deg, #ffffff 0%, #ffffff 100%);
+    color: rgb(0, 0, 0);
+  }
+
+  .stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.541);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .stat-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.27);
+  }
+
+  .stat-number {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #000000, #000000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    font-size: 2rem;
+    opacity: 0.9;
+  }
+
+  /* Separador con libros flotantes */
+  .floating-books-divider {
+    padding: 50px 50px;
+    background-color: rgb(255, 255, 255);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .floating-books {
+    position: relative;
+    height: 20px;
+  }
+
+  .book {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .book-1 {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  .book-2 {
+    top: 60%;
+    left: 25%;
+    animation-delay: 1s;
+  }
+
+  .book-3 {
+    top: 10%;
+    right: 30%;
+    animation-delay: 2s;
+  }
+
+  .book-4 {
+    top: 70%;
+    right: 15%;
+    animation-delay: 3s;
+  }
+
+  .book-5 {
+    top: 40%;
+    left: 50%;
+    animation-delay: 4s;
+  }
+
+  /* Banner promocional */
+  .promo-banner {
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+    color: white;
+  }
+
+  .promo-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+
+  .promo-icon {
+    font-size: 3rem;
+    animation: pulse 2s infinite;
+  }
+
+  .promo-text h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+
+  .promo-text p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+  }
+
+  .promo-button {
+    background: white;
+    color: #ff6b6b;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .promo-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Géneros literarios */
+  .genres-showcase {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+  }
+
+  .genres-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .genres-title {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    font-weight: bold;
+  }
+
+  .genres-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+  }
+
+  .genre-card {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .genre-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .genre-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+
+  .genre-card span {
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  /* Newsletter */
+  .newsletter-divider {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+  }
+
+  .newsletter-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .newsletter-icon {
+    font-size: 4rem;
+    animation: swing 2s infinite;
+  }
+
+  .newsletter-content {
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .newsletter-content h3 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+
+  .newsletter-content p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    opacity: 0.9;
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    outline: none;
+  }
+
+  .newsletter-button {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .newsletter-button:hover {
+    background: #ff5252;
+    transform: translateY(-2px);
+  }
+
+  /* Animaciones */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-10px);
+    }
+    60% {
+      transform: translateY(-5px);
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes swing {
+    0%, 100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(5deg);
+    }
+    75% {
+      transform: rotate(-5deg);
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .quote-text {
+      font-size: 1.4rem;
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+    }
+    
+    .promo-content {
+      text-align: center;
+      flex-direction: column;
+    }
+    
+    .newsletter-container {
+      text-align: center;
+      flex-direction: column;
+    }
+    
+    .newsletter-form {
+      justify-content: center;
+    }
+    
+    .genres-title {
+      font-size: 2rem;
+    }
+  }
+</style>

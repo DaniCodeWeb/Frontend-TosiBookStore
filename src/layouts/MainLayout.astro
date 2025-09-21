@@ -1,0 +1,122 @@
+---
+import Navbar from '../components/NavBar/NavBar.astro';
+import Footer from '../components/Footer/PieDePagina.astro';
+import MainResponsiveWrapper from '../components/MainLayout/MainLayout';
+import BookModalManager from '../components/Libros/Modal/BookModalManager';
+import ReservationModalManager from '../components/lading/ModalReservas/ReservationModalManager'; // ✅ Ruta corregida
+import { obtenerUrlCanonica } from '../utils/seo/obtenerUrlCanonica';
+import { obtenerTituloCompleto } from '../utils/seo/obtenerTituloCompleto';
+import { crearUrlSegura } from '../utils/seo/crearUrlSegura';
+import { valoresPorDefecto } from '../utils/seo/valoresPorDefecto';
+import type { Props } from '../interfaces/MainLayout/interfaces';
+
+const {
+  titulo,
+  descripcion,
+  palabrasClave,
+  imagenOg,
+  tipoOg,
+  urlCanonica,
+  sinIndex,
+} = Astro.props;
+
+const descripcionFinal = descripcion?? valoresPorDefecto.descripcion;
+const palabrasClaveFinal = palabrasClave?? valoresPorDefecto.palabrasClave;
+const imagenOgFinal = imagenOg?? valoresPorDefecto.imagenOg;
+const tipoOgFinal = tipoOg?? valoresPorDefecto.tipoOg;
+const sinIndexFinal = sinIndex?? valoresPorDefecto.sinIndex;
+
+const urlCanonicalFinal = obtenerUrlCanonica(urlCanonica, Astro.site?.toString(), Astro.url.pathname?.toString()) as string;
+const tituloCompleto = obtenerTituloCompleto(titulo);
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <!-- Meta Tags -->
+    <!-- Configuración de codificación (añadido como primera etiqueta meta) -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcionFinal} />
+    <meta name="keywords" content={palabrasClaveFinal} />
+    {sinIndexFinal? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow" />
+    )}
+    <link rel="canonical" href={urlCanonicalFinal} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={tipoOgFinal} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcionFinal} />
+    <meta property="og:image" content={(crearUrlSegura(imagenOgFinal, Astro.site?.toString()) as string)} />  
+    <meta property="og:url" content={urlCanonicalFinal} />
+    <meta property="og:site_name" content="TOSIBOOKSTORE" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={tituloCompleto} />
+    <meta name="twitter:description" content={descripcionFinal} />
+    <meta name="twitter:image" content={(crearUrlSegura(imagenOgFinal, Astro.site?.toString()) as string)} />
+
+    <!-- Otros Meta Tags -->
+    <meta name="author" content="TOSIBOOKSTORE" />
+    <meta name="copyright" content=" 2025 TOSIBOOKSTORE" />
+    <meta name="language" content="es" />
+
+    <!-- Fuentes y Estilos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <Navbar/>
+    <MainResponsiveWrapper client:only="react">
+      <slot />
+    </MainResponsiveWrapper>
+    <Footer/>
+
+    <!-- ✅ Modal Manager para libros -->
+    <BookModalManager client:load />
+
+    <!-- ✅ Modal Manager para reservas -->
+    <ReservationModalManager client:load />
+
+    <!-- ✅ Script para inicializar las funciones globales -->
+    <script>      
+      // El script se ejecuta después de que el DOM esté listo
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('📚 BookModal system initialized');
+        console.log('📅 ReservationModal system initialized');
+        
+        // Verificar que las funciones globales estén disponibles
+        const checkModals = () => {
+          let bookModalReady = false;
+          let reservationModalReady = false;
+          
+          if (window.openBookModal) {
+            console.log('✅ openBookModal function is available');
+            bookModalReady = true;
+          }
+          
+          if (window.openReservationModal) {
+            console.log('✅ openReservationModal function is available');
+            reservationModalReady = true;
+          }
+          
+          if (!bookModalReady || !reservationModalReady) {
+            console.log('⏳ Waiting for modal functions...');
+            setTimeout(checkModals, 100);
+          } else {
+            console.log('🎉 All modal systems ready!');
+          }
+        };
+        
+        checkModals();
+      });
+    </script>
+  </body>
+</html>

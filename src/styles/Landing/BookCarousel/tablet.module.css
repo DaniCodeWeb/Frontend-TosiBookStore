@@ -1,0 +1,422 @@
+/* tablet.module.css */
+
+.carouselOuterContainer {
+  position: relative;
+  margin: 0 auto;
+  max-width: 100%;
+  padding: 1.5rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.max-w-4xl {
+  max-width: 56rem;
+}
+
+.carouselButton {
+  position: absolute;
+  top: 70%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.703);
+  bottom: -70px !important; /* Por debajo de las imágenes */
+  width: 50px !important;
+  height: 50px !important;
+  border: none;
+  border-radius: 50%;
+  padding: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(193, 192, 192, 0.1);
+  z-index: 20;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.19);
+  opacity: 0.8;
+}
+
+.carouselButton:hover:not(.disabled) {
+  background-color: rgba(159, 159, 159, 0.8);
+  opacity: 1;
+}
+
+.carouselButton.disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.prev {
+  left: 0;
+  transform: translateY(-50%) translateX(-50%);
+}
+
+.next {
+  right: 0;
+  transform: translateY(-50%) translateX(50%);
+}
+
+.buttonIcon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.carouselContainer {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 3rem;
+  border-radius: 0.75rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.carouselContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.carouselContainer::before,
+.carouselContainer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.carouselContainer::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0));
+}
+
+.carouselContainer::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0));
+}
+
+.carouselWrapper {
+  display: flex;
+  gap: 1.5rem;
+  transition: transform 0.3s ease-in-out;
+  will-change: transform;
+  border-radius: 0.125rem;
+}
+
+.bookCard {
+  display: block;
+  transform: scale(1);
+  transition: all 0.3s ease;
+  min-width: 220px;
+  max-width: 220px;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: inherit;
+  position: relative; /* ✅ Añadido para el modal */
+}
+
+.bookCard:hover {
+  transform: scale(1.05);
+  text-decoration: none;
+}
+
+/* ✅ ESTILOS PARA MODAL - AGREGADOS */
+.bookClickable {
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 8px;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bookClickable:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.bookClickable:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.bookImageContainer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.bookImage {
+  height: 280px;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.bookCard:hover .bookImage {
+  transform: scale(1.02);
+}
+
+/* ✅ OVERLAY MEJORADO PARA MODAL */
+.bookOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.bookClickable:hover .bookOverlay {
+  opacity: 1;
+}
+
+/* ✅ INDICADOR DE CLICK PARA MODAL - Ajustado para tablet */
+.clickIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  text-align: center;
+  transform: translateY(9px);
+  transition: transform 0.3s ease;
+}
+
+.bookClickable:hover .clickIndicator {
+  transform: translateY(0);
+}
+
+.clickIcon {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 7px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.clickIndicator span {
+  font-size: 13px;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.5px;
+}
+
+/* ✅ LINK FALLBACK OCULTO */
+.bookLinkFallback {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.bookInfo {
+  margin-top: 0.75rem;
+  text-align: center;
+  padding: 0 0.5rem;
+}
+
+.bookTitle {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem 0;
+  line-height: 1.3;
+  
+  /* Evitar overflow en tablet */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bookAuthor {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+  
+  /* Evitar overflow en tablet */
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.discoverMore {
+  text-align: center;
+  color: white;
+  margin-top: 2rem;
+}
+
+.discoverTitle {
+  font-size: 1.75rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  margin-top: 0;
+}
+
+.discoverIcon {
+  display: flex;
+  justify-content: center;
+}
+
+.arrowIcon {
+  height: 2rem;
+  width: 2rem;
+  color: white;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -12px, 0);
+  }
+  70% {
+    transform: translate3d(0, -6px, 0);
+  }
+  90% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+.carouselIndicators {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+  gap: 0.5rem;
+}
+
+.indicator {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: #d1d5db;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.indicator:hover {
+  background-color: #3b82f6;
+}
+
+.indicatorActive {
+  background-color: #3b82f6 !important;
+}
+
+/* ✅ Estados de focus para accesibilidad del modal */
+.bookClickable:focus .bookOverlay {
+  opacity: 1;
+}
+
+.bookClickable:focus .clickIndicator {
+  transform: translateY(0);
+}
+
+/* Ajustes específicos para tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .carouselOuterContainer {
+    padding: 2rem 1.5rem;
+  }
+  
+  .carouselWrapper {
+    gap: 1.5rem;
+  }
+  
+  .bookCard {
+    min-width: 200px;
+    max-width: 200px;
+  }
+  
+  .bookImage {
+    height: 260px;
+  }
+  
+  /* ✅ Ajustes del modal para tablet específico */
+  .clickIcon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 8px;
+  }
+  
+  .clickIndicator span {
+    font-size: 14px;
+  }
+}
+
+/* ✅ Mejoras para touch devices en tablet */
+@media (hover: none) and (pointer: coarse) {
+  /* En tablets touch, mostrar hint visual */
+  .bookOverlay {
+    opacity: 0.08;
+  }
+  
+  .bookClickable:active .bookOverlay {
+    opacity: 1;
+  }
+  
+  .bookClickable:active .clickIndicator {
+    transform: translateY(0);
+  }
+  
+  /* Feedback táctil para tablet */
+  .bookClickable:active {
+    transform: scale(0.98) translateY(-1px);
+  }
+}
+
+/* ✅ Tablets en orientación landscape */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+  .carouselOuterContainer {
+    padding: 1.5rem 2rem;
+  }
+  
+  .bookCard {
+    min-width: 180px;
+    max-width: 180px;
+  }
+  
+  .bookImage {
+    height: 240px;
+  }
+  
+  .clickIcon {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .clickIndicator span {
+    font-size: 12px;
+  }
+}
+
+/* ✅ Accessibility improvements para tablet */
+@media (prefers-reduced-motion: reduce) {
+  .bookClickable {
+    transition: none;
+  }
+  
+  .bookOverlay {
+    transition: none;
+  }
+  
+  .clickIndicator {
+    transition: none;
+  }
+  
+  .arrowIcon {
+    animation: none;
+  }
+}

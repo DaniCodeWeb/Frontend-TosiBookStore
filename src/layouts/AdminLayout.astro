@@ -1,0 +1,676 @@
+---
+// src/layouts/AdminLayout.astro
+import { obtenerUrlCanonica } from '../utils/seo/obtenerUrlCanonica';
+import { obtenerTituloCompleto } from '../utils/seo/obtenerTituloCompleto';
+import { crearUrlSegura } from '../utils/seo/crearUrlSegura';
+import { valoresPorDefecto } from '../utils/seo/valoresPorDefecto';
+
+export interface Props {
+  titulo?: string;
+  descripcion?: string;
+  palabrasClave?: string;
+  imagenOg?: string;
+  tipoOg?: string;
+  urlCanonica?: string;
+  sinIndex?: boolean;
+  // Props específicos del admin
+  showLoading?: boolean;
+  themeColor?: string;
+}
+
+const {
+  titulo = "Panel de Administración",
+  descripcion,
+  palabrasClave,
+  imagenOg,
+  tipoOg,
+  urlCanonica,
+  sinIndex = true, // Por defecto, las páginas admin no deben indexarse
+  showLoading = true,
+  themeColor = "#007bff"
+} = Astro.props;
+
+const descripcionFinal = descripcion ?? "Dashboard administrativo de TosiBookStore";
+const palabrasClaveFinal = palabrasClave ?? "admin, dashboard, panel de control";
+const imagenOgFinal = imagenOg ?? valoresPorDefecto.imagenOg;
+const tipoOgFinal = tipoOg ?? valoresPorDefecto.tipoOg;
+
+const urlCanonicalFinal = obtenerUrlCanonica(urlCanonica, Astro.site?.toString(), Astro.url.pathname?.toString()) as string;
+const tituloCompleto = obtenerTituloCompleto(titulo);
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración básica -->
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  
+  <!-- SEO Meta Tags -->
+  <title>{tituloCompleto}</title>
+  <meta name="description" content={descripcionFinal} />
+  <meta name="keywords" content={palabrasClaveFinal} />
+  <meta name="author" content="TOSIBOOKSTORE" />
+  <meta name="robots" content={sinIndex ? "noindex, nofollow" : "index, follow"} />
+  <link rel="canonical" href={urlCanonicalFinal} />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content={tipoOgFinal} />
+  <meta property="og:title" content={tituloCompleto} />
+  <meta property="og:description" content={descripcionFinal} />
+  <meta property="og:image" content={(crearUrlSegura(imagenOgFinal, Astro.site?.toString()) as string)} />
+  <meta property="og:url" content={urlCanonicalFinal} />
+  <meta property="og:site_name" content="TOSIBOOKSTORE Admin" />
+
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content={themeColor} />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TosiBookStore Admin" />
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="/src/assets/img/Tosilogo1.png" as="image" type="image/png" />
+  
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Third Party Styles -->
+  <link 
+    rel="stylesheet" 
+    href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.10.1/styles/overlayscrollbars.min.css" 
+    integrity="sha256-tZHrRjVqNSRyWg2wbppGnT833E/Ys0DHWGwT04GiqQg=" 
+    crossorigin="anonymous"
+  />
+  <link 
+    rel="stylesheet" 
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" 
+    integrity="sha256-9kPW/n5nn53j4WMRYAxe9c1rCY96Oogo/MKSVdKzPmI=" 
+    crossorigin="anonymous"
+  />
+  <!-- ApexCharts CSS corregido -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/apexcharts@3.44.0/dist/apexcharts.css"
+    integrity="sha256-737hzs9ASZCs5Q9gt6XhsMrc10vR2YgoBjM3jLRWtAA="
+    crossorigin="anonymous"
+  />
+
+  <!-- Critical CSS para evitar flash -->
+  <style>
+    /* Reset y base styles */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8f9fa;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Loading Screen */
+    .admin-loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease-out;
+    }
+
+    .admin-loading.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #e3e3e3;
+      border-top: 4px solid var(--bs-primary, #007bff);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Admin Container */
+    .admin-container {
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .admin-container.loaded {
+      opacity: 1;
+    }
+
+    /* Error Boundary */
+    .error-boundary {
+      padding: 2rem;
+      text-align: center;
+      color: #dc3545;
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 0.5rem;
+      margin: 2rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .error-boundary h2 {
+      color: #dc3545;
+      margin-bottom: 1rem;
+    }
+
+    .error-boundary button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .error-boundary button:hover {
+      background: #0056b3;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        font-size: 14px;
+      }
+      
+      .error-boundary {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      .no-print,
+      .admin-loading,
+      .error-boundary {
+        display: none !important;
+      }
+      
+      body {
+        background: white !important;
+        color: black !important;
+      }
+    }
+
+    /* Utility classes */
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+  </style>
+</head>
+
+<body class="admin-layout">
+  <!-- Loading Screen -->
+  {showLoading && (
+    <div id="admin-loading" class="admin-loading">
+      <div class="loading-spinner" role="status" aria-label="Cargando..."></div>
+      <span class="visually-hidden">Cargando panel de administración...</span>
+    </div>
+  )}
+
+  <!-- Error Boundary -->
+  <div id="error-boundary" class="error-boundary" style="display: none;" role="alert">
+    <h2>⚠️ Error en el Panel de Administración</h2>
+    <p>Ha ocurrido un error al cargar el dashboard. Por favor, inténtalo de nuevo.</p>
+    <button onclick="window.location.reload()" type="button">
+      Recargar Página
+    </button>
+  </div>
+
+  <!-- Main Admin Container -->
+  <div id="admin-container" class="admin-container">
+    <slot />
+  </div>
+
+  <!-- Scripts de terceros -->
+  <script 
+    src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.10.1/browser/overlayscrollbars.browser.es6.min.js" 
+    integrity="sha256-dghWARbRe2eLlIJ56wNB+b760ywulqK3DzZYEpsg2fQ=" 
+    crossorigin="anonymous"
+    defer
+  ></script>
+  
+  <script 
+    src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" 
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" 
+    crossorigin="anonymous"
+    defer
+  ></script>
+  
+  <script 
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" 
+    integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" 
+    crossorigin="anonymous"
+    defer
+  ></script>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"
+    integrity="sha256-ipiJrswvAR4VAx/th+6zWsdeYmVae0iJuiR+6OqHJHQ="
+    crossorigin="anonymous"
+    defer
+  ></script>
+
+  <!-- ApexCharts JS corregido -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/apexcharts@3.44.0/dist/apexcharts.min.js"
+    integrity="sha256-V8e+Cu+NjktJaUD/BZqXV+bTMnye2/9gXBtvg7BxQpQ="
+    crossorigin="anonymous"
+    defer
+  ></script>
+  
+<!-- Admin Dashboard Initialization CORREGIDO -->
+  <!-- Reemplazar el script de inicialización en AdminLayout.astro -->
+<script is:inline>
+    (function() {
+      'use strict';
+      
+      let isInitialized = false;
+      let loadingTimeout;
+      let componentCheckInterval;
+      
+      // Elements
+      const loadingEl = document.getElementById('admin-loading');
+      const containerEl = document.getElementById('admin-container');
+      const errorEl = document.getElementById('error-boundary');
+
+      // Configuration
+      const CONFIG = {
+        loadingTimeout: window.location.hostname === 'localhost' ? 8000 : 12000, // ✅ Más tiempo
+        componentCheckInterval: 200,
+        maxComponentChecks: 50, // ✅ Más intentos
+        retryDelay: 500
+      };
+
+      // Show dashboard content
+      function showDashboard() {
+        if (isInitialized) return;
+        isInitialized = true;
+        
+        clearTimeout(loadingTimeout);
+        clearInterval(componentCheckInterval);
+        
+        if (loadingEl) {
+          loadingEl.classList.add('hide');
+          setTimeout(() => {
+            loadingEl.style.display = 'none';
+          }, 300);
+        }
+        
+        if (containerEl) {
+          containerEl.classList.add('loaded');
+        }
+
+        console.log('✅ Admin Dashboard fully loaded');
+        
+        // ✅ DISPARAR EVENTO PARA INICIALIZAR GRÁFICOS
+        setTimeout(() => {
+          window.dispatchEvent(new CustomEvent('adminDashboardReady', {
+            detail: { loadTime: Date.now() - window.dashboardStartTime }
+          }));
+          
+          // ✅ INICIALIZAR GRÁFICOS SI APEXCHARTS ESTÁ DISPONIBLE
+          if (typeof ApexCharts !== 'undefined') {
+            console.log('🎯 ApexCharts detected, initializing charts...');
+            setTimeout(() => {
+              window.dispatchEvent(new CustomEvent('initializeCharts'));
+            }, 300);
+          } else {
+            // Esperar a que ApexCharts se cargue
+            let apexWaitAttempts = 0;
+            const waitForApex = () => {
+              apexWaitAttempts++;
+              if (typeof ApexCharts !== 'undefined') {
+                console.log('🎯 ApexCharts loaded, initializing charts...');
+                setTimeout(() => {
+                  window.dispatchEvent(new CustomEvent('initializeCharts'));
+                }, 300);
+              } else if (apexWaitAttempts < 30) {
+                setTimeout(waitForApex, 200);
+              } else {
+                console.warn('⚠️ ApexCharts timeout - charts may not initialize');
+              }
+            };
+            waitForApex();
+          }
+        }, 1000);
+      }
+
+      // Show error state (mejorado)
+      function showError(error) {
+        const nonCriticalErrors = [
+          'nodename', 'sandbox', 'service worker', 'sw registration', 
+          'import.meta', 'nodetype', 'cannot read properties of null',
+          'cannot read properties of undefined', 'apexcharts',
+          'sortablejs', 'bootstrap', 'popper', 'overlayscrollbars',
+          'script error', 'non-error promise rejection'
+        ];
+        
+        if (error && error.message) {
+          const message = error.message.toLowerCase();
+          const isNonCritical = nonCriticalErrors.some(errorType => message.includes(errorType));
+          
+          if (isNonCritical) {
+            console.warn('Non-critical error filtered:', error.message);
+            return;
+          }
+        }
+        
+        console.error('Admin Dashboard Critical Error:', error);
+        
+        if (loadingEl) loadingEl.style.display = 'none';
+        if (containerEl) containerEl.style.display = 'none';
+        if (errorEl) errorEl.style.display = 'block';
+
+        window.dispatchEvent(new CustomEvent('adminDashboardError', { 
+          detail: { error } 
+        }));
+      }
+
+      // Check if components are ready (más inteligente)
+      function checkComponents() {
+        let attempts = 0;
+        
+        const check = () => {
+          attempts++;
+          
+          // ✅ BUSCAR EVIDENCIA DE REACT Y CONTENIDO CARGADO
+          const reactMounted = document.querySelector('[data-reactroot]') ||
+                               document.querySelector('div[class*="appWrapper"]') ||
+                               document.querySelector('main[class*="appMain"]') ||
+                               document.querySelector('[class*="statsGrid"]');
+          
+          const adminContent = document.querySelector('[data-admin-component]') || 
+                               document.querySelector('.admin-topbar') ||
+                               document.querySelector('.admin-sidebar') ||
+                               document.querySelector('.stats-grid') ||
+                               document.querySelector('[class*="statBox"]') ||
+                               document.querySelector('[class*="card"]');
+                               
+          const hasMinimalContent = document.body.children.length > 3;
+          const hasStatsOrCharts = document.querySelector('[class*="stat"]') || 
+                                   document.querySelector('[class*="chart"]') ||
+                                   document.querySelector('[id*="chart"]');
+          
+          const noInfiniteLoading = !document.querySelector('.loading-spinner:not(.hide)') ||
+                                   Date.now() - window.dashboardStartTime > 3000;
+
+          if ((reactMounted || adminContent || hasStatsOrCharts || hasMinimalContent) && noInfiniteLoading) {
+            console.log('✅ Dashboard components detected, initializing...');
+            showDashboard();
+          } else if (attempts >= CONFIG.maxComponentChecks) {
+            console.warn('⚠️ Component check timeout - initializing dashboard anyway');
+            showDashboard();
+          } else {
+            setTimeout(check, CONFIG.componentCheckInterval);
+          }
+        };
+
+        check();
+      }
+
+      // ✅ FUNCIÓN MEJORADA PARA COORDINAR CON SIDEBAR
+      function coordinateSidebarLayout() {
+        // Establecer variables CSS globales para coordinación
+        const root = document.documentElement;
+        root.style.setProperty('--sidebar-width', '280px');
+        root.style.setProperty('--sidebar-collapsed-width', '80px');
+        root.style.setProperty('--topbar-height', '60px');
+        
+        // Escuchar cambios de sidebar
+        window.addEventListener('sidebarToggle', (e) => {
+          console.log('🔄 Sidebar toggle detected');
+          
+          // Notificar a los gráficos que redimensionen
+          setTimeout(() => {
+            if (window.adminCharts && Array.isArray(window.adminCharts)) {
+              window.adminCharts.forEach(chart => {
+                if (chart && typeof chart.resize === 'function') {
+                  try {
+                    chart.resize();
+                  } catch (err) {
+                    console.warn('Chart resize error:', err);
+                  }
+                }
+              });
+            }
+          }, 400); // Esperar a que termine la transición del sidebar
+        });
+      }
+
+      // Initialize dashboard (más robusto y coordinado)
+      function initDashboard() {
+        if (window.dashboardInitStarted) {
+          return;
+        }
+        window.dashboardInitStarted = true;
+        window.dashboardStartTime = Date.now();
+        
+        try {
+          console.log('🚀 Initializing Admin Dashboard...');
+          
+          // ✅ COORDINAR CON SIDEBAR
+          coordinateSidebarLayout();
+          
+          // Set loading timeout
+          loadingTimeout = setTimeout(() => {
+            if (!isInitialized) {
+              console.warn('⏰ Dashboard initialization timeout reached - proceeding anyway');
+              showDashboard();
+            }
+          }, CONFIG.loadingTimeout);
+
+          // Esperar antes de verificar componentes
+          setTimeout(() => {
+            if (!isInitialized) {
+              checkComponents();
+            }
+          }, CONFIG.retryDelay);
+
+        } catch (error) {
+          console.warn('Dashboard initialization error:', error);
+          showDashboard();
+        }
+      }
+
+      // ✅ MANEJADORES DE ERROR MEJORADOS
+      window.addEventListener('error', (event) => {
+        if (event.error && event.error.message) {
+          const message = event.error.message.toLowerCase();
+          const nonCriticalPatterns = [
+            'nodename', 'sandbox', 'service worker', 'sw registration',
+            'import.meta', 'nodetype', 'cannot read properties of null',
+            'cannot read properties of undefined', 'apexcharts', 'sortablejs',
+            'bootstrap', 'popper', 'overlayscrollbars', 'script error',
+            'toolbar.js', 'select.js', 'entrypoint.js', 'simulator.js',
+            'non-error promise rejection', 'loading chunk'
+          ];
+          
+          if (nonCriticalPatterns.some(pattern => message.includes(pattern))) {
+            console.warn('Non-critical error filtered:', event.error.message);
+            event.preventDefault();
+            return false;
+          }
+        }
+        
+        if (!isInitialized && Date.now() - (window.dashboardStartTime || 0) > 3000) {
+          showError(event.error);
+        }
+        return true;
+      });
+
+      window.addEventListener('unhandledrejection', (event) => {
+        if (event.reason) {
+          const reason = String(event.reason).toLowerCase();
+          const nonCriticalPatterns = [
+            'service worker', 'sw', 'import.meta', 'nodetype',
+            'apexcharts', 'sortablejs', 'bootstrap', 'script',
+            'loading chunk', 'non-error promise rejection'
+          ];
+          
+          if (nonCriticalPatterns.some(pattern => reason.includes(pattern))) {
+            console.warn('Non-critical promise rejection filtered:', event.reason);
+            event.preventDefault();
+            return;
+          }
+        }
+        
+        if (!isInitialized && Date.now() - window.dashboardStartTime > 3000) {
+          showError(event.reason);
+        }
+      });
+
+      // Listen for React component signals
+      window.addEventListener('adminDashboardComponentReady', () => {
+        console.log('📦 React components signaled ready');
+        if (!isInitialized) {
+          clearTimeout(loadingTimeout);
+          setTimeout(showDashboard, 200);
+        }
+      });
+
+      // ✅ COORDINAR CON GRÁFICOS
+      window.addEventListener('initializeCharts', () => {
+        console.log('📊 Initializing charts...');
+        if (window.reinitializeCharts && typeof window.reinitializeCharts === 'function') {
+          window.reinitializeCharts();
+        }
+      });
+
+      // Initialize when DOM is ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initDashboard);
+      } else {
+        setTimeout(initDashboard, 100);
+      }
+
+      // ✅ CONFIGURAR OVERLAYSCROLLBARS CON ERROR HANDLING MEJORADO
+      document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(() => {
+          const sidebarWrapper = document.querySelector('.sidebar-wrapper');
+          if (sidebarWrapper && typeof OverlayScrollbarsGlobal?.OverlayScrollbars !== 'undefined') {
+            try {
+              OverlayScrollbarsGlobal.OverlayScrollbars(sidebarWrapper, {
+                scrollbars: {
+                  theme: 'os-theme-light',
+                  autoHide: 'leave',
+                  clickScroll: true,
+                },
+              });
+              console.log('✅ OverlayScrollbars initialized');
+            } catch (e) {
+              console.warn('OverlayScrollbars initialization failed:', e);
+            }
+          }
+        }, 800); // ✅ Más tiempo para cargar
+      });
+
+      // ✅ UTILIDADES MEJORADAS PARA DEBUGGING
+      if (typeof window !== 'undefined') {
+        window.adminDashboard = {
+          showDashboard,
+          showError,
+          isInitialized: () => isInitialized,
+          forceShow: () => showDashboard(),
+          clearErrors: () => {
+            if (errorEl) errorEl.style.display = 'none';
+            if (containerEl) containerEl.style.display = 'block';
+          },
+          reinitializeCharts: () => {
+            if (window.reinitializeCharts) {
+              window.reinitializeCharts();
+            } else {
+              console.warn('Charts reinitialization function not available');
+            }
+          },
+          version: '1.2.0'
+        };
+
+        // Suprimir warnings específicos en desarrollo  
+        if (window.location.hostname === 'localhost') {
+          const originalWarn = console.warn;
+          console.warn = function(...args) {
+            const message = args.join(' ').toLowerCase();
+            if (message.includes('sandbox') && message.includes('iframe')) {
+              return;
+            }
+            originalWarn.apply(console, args);
+          };
+        }
+      }
+    })();
+  
+  </script>
+
+  <!-- Performance monitoring -->
+  <script is:inline>
+    window.addEventListener('load', function() {
+      try {
+        if ('performance' in window) {
+          const perfData = performance.getEntriesByType('navigation')[0];
+          if (perfData && perfData.loadEventEnd > 0 && perfData.fetchStart > 0) {
+            const loadTime = perfData.loadEventEnd - perfData.fetchStart;
+            console.log(`Admin Dashboard load time: ${loadTime}ms`);
+          }
+        }
+      } catch (e) {
+        console.warn('Performance monitoring failed:', e);
+      }
+    });
+  </script>
+
+  <!-- Service Worker para PWA (solo en producción y con verificación) -->
+  <script is:inline>
+    if ('serviceWorker' in navigator && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      window.addEventListener('load', function() {
+        // Verificar si el archivo existe antes de registrar
+        fetch('/admin-sw.js', { method: 'HEAD' })
+          .then(response => {
+            if (response.ok) {
+              return navigator.serviceWorker.register('/admin-sw.js');
+            } else {
+              throw new Error('Service worker file not found');
+            }
+          })
+          .then(function(registration) {
+            console.log('Admin SW registered successfully');
+          })
+          .catch(function(error) {
+            console.warn('Admin SW registration skipped:', error.message);
+          });
+      });
+    }
+  </script>
+</body>
+</html>

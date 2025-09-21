@@ -1,0 +1,909 @@
+/* novedades.desktop.module.css - Versión Mejorada con Animaciones */
+
+.sectionWrapper {
+  width: 100%;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: 4rem 0;
+  min-height: 100vh;
+  
+  /* Animación inicial */
+  opacity: 0;
+  animation: sectionFadeIn 1s ease-out 0.2s forwards;
+}
+
+@keyframes sectionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 3rem 2rem;
+  border-radius: 2rem;
+  margin: 2rem auto;
+  width: 92%;
+  max-width: 90rem;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.08),
+    0 8px 25px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb, #fbbf24, #2563eb);
+  background-size: 200% 100%;
+  animation: gradientShine 4s ease-in-out infinite;
+}
+
+@keyframes gradientShine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.title {
+  text-align: center;
+  font-size: 3.5rem; /* Aumentado de 2.75rem */
+  font-weight: 800;
+  margin-bottom: 3.5rem;
+  background: linear-gradient(135deg, #1e293b 0%, #2563eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  position: relative;
+  
+  /* Animación de entrada */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: titleSlideUp 1.2s ease-out 0.6s forwards;
+}
+
+@keyframes titleSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb, #fbbf24);
+  border-radius: 2px;
+  animation: underlineExpand 1s ease-out 1.4s both;
+}
+
+@keyframes underlineExpand {
+  from {
+    width: 0;
+  }
+  to {
+    width: 120px;
+  }
+}
+
+/* ---------- Grid principal (1 + 4 columnas) ---------- */
+.gridWrapper {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) 4fr;
+  gap: 3rem;
+  width: 100%;
+  max-width: 75rem;
+  margin: 0 auto;
+  
+  /* Animación de entrada */
+  opacity: 0;
+  transform: translateY(30px);
+  animation: gridSlideUp 1s ease-out 0.8s forwards;
+}
+
+@keyframes gridSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Tarjeta informativa mejorada ---------- */
+.infoCard {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Animación de entrada */
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: cardSlideIn 1s ease-out 1.2s forwards;
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.infoCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, transparent 0%, rgba(59, 130, 246, 0.05) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.infoCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 25px 60px rgba(59, 130, 246, 0.15),
+    0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.infoCard:hover::before {
+  opacity: 1;
+}
+
+.infoTitle {
+  font-size: 2.25rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #2563eb 0%, #2563eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  
+  /* Animación de entrada */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: infoTitleSlide 0.8s ease-out 1.6s forwards;
+}
+
+@keyframes infoTitleSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.imageWrapper {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+  
+  /* Animación de entrada */
+  opacity: 0;
+  transform: scale(0.8);
+  animation: imageScale 0.8s ease-out 1.8s forwards;
+}
+
+@keyframes imageScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.rotatingImage {
+  width: 11rem;
+  height: 11rem;
+  border-radius: 1rem;
+  object-fit: cover;
+  transform: rotate(-3deg);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  max-width: 100%;
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.15),
+    0 5px 15px rgba(0, 0, 0, 0.08);
+  border: 3px solid rgba(255, 255, 255, 0.8);
+}
+
+.imageWrapper:hover .rotatingImage {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.2),
+    0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.paragraph {
+  font-size: 1.125rem;
+  color: #475569;
+  line-height: 1.75;
+  
+  /* Animación de entrada */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: paragraphSlide 0.8s ease-out 2s forwards;
+}
+
+@keyframes paragraphSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.buttonWrapper {
+  margin-top: auto;
+  
+  /* Animación de entrada */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: buttonSlide 0.8s ease-out 2.2s forwards;
+}
+
+@keyframes buttonSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.subscribeButton {
+  width: 100%;
+  padding: 1.1rem 1.5rem;
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, #2563eb 0%, #2563eb 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 0.875rem;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+}
+
+.subscribeButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s;
+}
+
+.subscribeButton:hover::before {
+  left: 100%;
+}
+
+.subscribeButton:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #2563eb 100%);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(37, 99, 235, 0.4);
+}
+
+/* ---------- Grid de libros mejorado ---------- */
+.booksGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.75rem; /* Reducido de 2rem */
+}
+
+.bookCard {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.08),
+    0 3px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  max-width: 280px; /* Limitamos el ancho máximo */
+  margin: 0 auto; /* Centramos las cards */
+  
+  /* Animación de entrada escalonada */
+  opacity: 0;
+  transform: translateY(50px) scale(0.95);
+}
+
+.bookCard:nth-child(1) { animation: bookSlideUp 1s ease-out 1s forwards; }
+.bookCard:nth-child(2) { animation: bookSlideUp 1s ease-out 1.15s forwards; }
+.bookCard:nth-child(3) { animation: bookSlideUp 1s ease-out 1.3s forwards; }
+.bookCard:nth-child(4) { animation: bookSlideUp 1s ease-out 1.45s forwards; }
+.bookCard:nth-child(5) { animation: bookSlideUp 1s ease-out 1.6s forwards; }
+.bookCard:nth-child(6) { animation: bookSlideUp 1s ease-out 1.75s forwards; }
+.bookCard:nth-child(7) { animation: bookSlideUp 1s ease-out 1.9s forwards; }
+.bookCard:nth-child(8) { animation: bookSlideUp 1s ease-out 2.05s forwards; }
+
+@keyframes bookSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bookCard:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.15),
+    0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.imageContainer {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 12rem; /* Reducido de 14rem */
+}
+
+.bookImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  max-width: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.3) 50%,
+    transparent 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.imageContainer:hover .bookImage {
+  transform: scale(1.08);
+}
+
+.imageContainer:hover .overlay {
+  opacity: 1;
+}
+
+.detailsButton {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  color: #1e293b;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(15px);
+  opacity: 0;
+}
+
+.imageContainer:hover .detailsButton {
+  transform: translateY(0);
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+
+.detailsButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px rgba(255, 255, 255, 0.9);
+}
+
+/* Contenido del libro - Mejorado con padding y alineación */
+.bookContent {
+
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: left; /* Asegurar alineación izquierda */
+}
+
+.bookTitle {
+  font-size: 1.1rem; /* Reducido ligeramente */
+  font-weight: 700;
+  color: #0f172a;
+  padding-left: 1rem;
+  line-height: 1.3; /* Línea más compacta */
+  margin-bottom: 0.5rem; /* Reducido margen */
+  text-align: left; /* Alineación específica */
+}
+
+.bookAuthor {
+  font-size: 0.9rem; /* Reducido */
+  color: #64748b;
+  font-style: italic;
+  padding-left: 1rem;
+  margin-bottom: 0.75rem; /* Reducido margen */
+  text-align: left; /* Alineación específica */
+  line-height: 1.4;
+}
+
+.bookPrice {
+  font-size: 1rem; /* Reducido ligeramente */
+  font-weight: 700;
+  color: #1d4ed8;
+  padding-left: 1rem;
+  border-top: 1px solid #e2e8f0;
+  text-align: left; /* Alineación específica */
+}
+
+/* Etiqueta "Nuevo" */
+.newBadge {
+  position: absolute;
+  top: 0.75rem; /* Ajustado para el nuevo tamaño */
+  left: 0.75rem; /* Ajustado para el nuevo tamaño */
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  font-weight: bold;
+  padding: 0.4rem 0.8rem; /* Ligeramente más pequeño */
+  border-radius: 1.5rem;
+  font-size: 0.7rem; /* Reducido */
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+  animation: badgePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ---------- Enlace "ver todas" mejorado ---------- */
+.seeAllWrapper {
+  text-align: center;
+  margin-top: 4rem;
+  
+  /* Animación de entrada */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: seeAllSlide 1s ease-out 2.4s forwards;
+}
+
+@keyframes seeAllSlide {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.seeAllButton {
+  display: inline-block;
+  background: linear-gradient(135deg, #2563eb 0%, #2563eb 100%);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 1.25rem 3.5rem;
+  border-radius: 1rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  font-size: 1.125rem;
+  box-shadow: 0 10px 35px rgba(29, 78, 216, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.seeAllButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s;
+}
+
+.seeAllButton:hover::before {
+  left: 100%;
+}
+
+.seeAllButton:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #2563eb 100%);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 50px rgba(29, 78, 216, 0.4);
+}
+
+/* ---------- Responsividad mejorada ---------- */
+
+/* Laptops grandes (1440px - 1679px) */
+@media (min-width: 1440px) and (max-width: 1679px) {
+  .container {
+    max-width: 95rem;
+  }
+  
+  .title {
+    font-size: 3.75rem;
+  }
+  
+  .gridWrapper {
+    gap: 3.5rem;
+    max-width: 80rem;
+  }
+  
+  .booksGrid {
+    gap: 2rem; /* Mantenemos proporción */
+  }
+  
+  .bookCard {
+    max-width: 300px; /* Ligeramente más grande para pantallas grandes */
+  }
+  
+  .imageContainer {
+    height: 13rem; /* Aumentamos ligeramente */
+  }
+  
+  .infoTitle {
+    font-size: 2.5rem;
+  }
+  
+  .rotatingImage {
+    width: 12rem;
+    height: 12rem;
+  }
+}
+
+/* Monitores grandes (1680px+) */
+@media (min-width: 1680px) {
+  .container {
+    max-width: 100rem;
+  }
+  
+  .title {
+    font-size: 4rem;
+  }
+  
+  .gridWrapper {
+    gap: 4rem;
+    max-width: 85rem;
+  }
+  
+  .booksGrid {
+    gap: 2.25rem; /* Proporcionalmente aumentado */
+  }
+  
+  .bookCard {
+    max-width: 320px; /* Más grande para monitores grandes */
+  }
+  
+  .imageContainer {
+    height: 14rem;
+  }
+  
+  .bookContent {
+    padding: 1.75rem 1.5rem 2rem 1.5rem; /* Más padding en pantallas grandes */
+  }
+  
+  .bookTitle {
+    font-size: 1.25rem; /* Ligeramente más grande */
+  }
+  
+  .bookAuthor {
+    font-size: 1rem;
+  }
+  
+  .bookPrice {
+    font-size: 1.125rem;
+  }
+  
+  .infoTitle {
+    font-size: 2.75rem;
+  }
+  
+  .rotatingImage {
+    width: 13rem;
+    height: 13rem;
+  }
+  
+  .paragraph {
+    font-size: 1.1875rem;
+  }
+}
+
+/* Pantallas ultra anchas (2560px+) */
+@media (min-width: 2560px) {
+  .container {
+    max-width: 120rem;
+  }
+  
+  .title {
+    font-size: 4.5rem;
+  }
+  
+  .gridWrapper {
+    grid-template-columns: minmax(400px, 1fr) 5fr;
+    gap: 5rem;
+    max-width: 100rem;
+  }
+  
+  .booksGrid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2.5rem;
+  }
+  
+  .bookCard {
+    max-width: 350px;
+  }
+  
+  .imageContainer {
+    height: 15rem;
+  }
+  
+  .infoCard {
+    padding: 3rem;
+  }
+  
+  .rotatingImage {
+    width: 15rem;
+    height: 15rem;
+  }
+}
+
+@media (max-width: 1200px) {
+  .gridWrapper {
+    grid-template-columns: minmax(300px, 1fr) 3fr;
+    gap: 2.5rem;
+  }
+  
+  .booksGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .bookCard {
+    max-width: none; /* Permitimos que se ajusten */
+  }
+  
+  .title {
+    font-size: 3rem;
+  }
+  
+  .imageContainer {
+    height: 11rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .gridWrapper {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  
+  .booksGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  
+  .container {
+    padding: 2rem 1.5rem;
+  }
+  
+  .title {
+    font-size: 2.5rem;
+  }
+  
+  .imageContainer {
+    height: 10rem;
+  }
+  
+  .bookContent {
+    padding: 1.25rem 1rem 1.5rem 1rem; /* Reducimos padding en móviles */
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 1.5rem 1rem;
+    margin: 1rem auto;
+    width: 95%;
+  }
+  
+  .booksGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .infoCard {
+    padding: 2rem 1.5rem;
+  }
+  
+  .title {
+    font-size: 2.25rem;
+  }
+  
+  .imageContainer {
+    height: 12rem; /* Más alto en móvil single column */
+  }
+  
+  .rotatingImage {
+    width: 9rem;
+    height: 9rem;
+  }
+}
+
+/* === ACCESIBILIDAD === */
+@media (prefers-reduced-motion: reduce) {
+  .sectionWrapper,
+  .title,
+  .gridWrapper,
+  .infoCard,
+  .imageWrapper,
+  .infoTitle,
+  .paragraph,
+  .buttonWrapper,
+  .bookCard,
+  .seeAllWrapper {
+    animation: none !important;
+  }
+  
+  .newBadge,
+  .badgePulse,
+  .gradientShine {
+    animation: none !important;
+  }
+  
+  .bookCard:hover,
+  .infoCard:hover {
+    transform: none !important;
+  }
+  
+  .bookImage,
+  .rotatingImage {
+    transition: none !important;
+  }
+  
+  .imageContainer:hover .bookImage,
+  .imageWrapper:hover .rotatingImage {
+    transform: none !important;
+  }
+}
+
+/* Alto contraste */
+@media (prefers-contrast: high) {
+  .container {
+    border: 2px solid #000 !important;
+  }
+  
+  .bookCard,
+  .infoCard {
+    border: 2px solid #000 !important;
+  }
+  
+  .subscribeButton,
+  .detailsButton,
+  .seeAllButton {
+    border: 2px solid rgba(0, 0, 0, 0.3) !important;
+  }
+  
+  .newBadge {
+    border: 2px solid rgba(0, 0, 0, 0.2) !important;
+  }
+}
+
+/* === PERFORMANCE OPTIMIZATIONS === */
+@media (hover: hover) and (pointer: fine) {
+  .bookCard,
+  .infoCard {
+    will-change: transform, box-shadow;
+  }
+  
+  .bookImage,
+  .rotatingImage {
+    will-change: transform;
+  }
+}
+
+/* Reduce animations on low-end devices */
+@media (max-resolution: 150dpi) {
+  .bookCard,
+  .infoCard {
+    transition-duration: 0.2s;
+  }
+  
+  .bookImage,
+  .rotatingImage {
+    transition-duration: 0.3s;
+  }
+  
+  .newBadge {
+    animation-duration: 4s;
+  }
+}
+
+/* Print styles */
+@media print {
+  .sectionWrapper {
+    background: white !important;
+  }
+  
+  .container {
+    background: white !important;
+    box-shadow: none !important;
+    border: 1px solid #000 !important;
+  }
+  
+  .bookCard,
+  .infoCard {
+    background: white !important;
+    box-shadow: none !important;
+    border: 1px solid #000 !important;
+  }
+  
+  .newBadge {
+    background: #000 !important;
+    color: white !important;
+  }
+  
+  .subscribeButton,
+  .detailsButton,
+  .seeAllButton {
+    background: white !important;
+    color: black !important;
+    border: 2px solid #000 !important;
+  }
+}

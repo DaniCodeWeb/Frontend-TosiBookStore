@@ -1,0 +1,55 @@
+/* Estilos para móvil */
+.footer {
+  padding: 16px 12px;
+  background-color: #000;
+  color: #fff;
+  width: 100%;
+  position: relative;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.footer.light {
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.floatingText {
+  display: none; /* Oculto en móvil para ahorrar espacio */
+}
+
+.copyright {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.copyright strong {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.rightsText {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.link {
+  color: #007bff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+.footer.light .link {
+  color: #0d6efd;
+}
+
+.footer.light .link:hover {
+  color: #0a58ca;
+}

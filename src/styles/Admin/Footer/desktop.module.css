@@ -1,0 +1,63 @@
+/* Estilos para escritorio */
+.footer {
+  padding: 18px 24px;
+  background-color: #000;
+  color: #fff;
+  width: 100%;
+  position: relative;
+  font-size: 15px;
+  line-height: 1.4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 60px;
+}
+
+.footer.light {
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.floatingText {
+  display: block;
+  font-size: 15px;
+  opacity: 0.8;
+  order: 2;
+  font-weight: 400;
+}
+
+.copyright {
+  text-align: left;
+  order: 1;
+  flex: 1;
+}
+
+.copyright strong {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.rightsText {
+  font-size: 15px;
+  opacity: 0.8;
+  margin-left: 8px;
+}
+
+.link {
+  color: #007bff;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.link:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+.footer.light .link {
+  color: #0d6efd;
+}
+
+.footer.light .link:hover {
+  color: #0a58ca;
+}

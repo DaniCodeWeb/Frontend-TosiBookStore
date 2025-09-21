@@ -1,0 +1,50 @@
+---
+// Simple footer component - no React needed
+---
+
+<footer class="app-footer">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 text-center">
+        <strong>Copyright &copy; 2025 <a href="#">TosiBookStore</a>.</strong>
+        Todos los derechos reservados.
+        <div class="float-end d-none d-sm-inline-block">
+          <b>Versión</b> 1.0.0
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .app-footer {
+    padding: 16px 0;
+    background: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+    margin-top: auto;
+    font-size: 14px;
+    color: #6c757d;
+  }
+  
+  .app-footer a {
+    color: #007bff;
+    text-decoration: none;
+  }
+  
+  .app-footer a:hover {
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 768px) {
+    .app-footer {
+      padding: 12px 0;
+      font-size: 12px;
+    }
+    
+    .float-end {
+      float: none !important;
+      display: block !important;
+      margin-top: 4px;
+    }
+  }
+</style>

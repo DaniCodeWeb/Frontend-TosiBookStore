@@ -1,0 +1,133 @@
+---
+// Importar el componente React BookCarousel
+import BookCarouselComponent from './BookCarousel.tsx';
+
+export interface Props {
+  books?: Array<{
+    id: number;
+    title: string;
+    author: string;
+    cover: string;
+    url: string;
+    description: string;
+  }>;
+  maxWidth?: string;
+  visibleCards?: number;
+  className?: string;
+}
+
+const { 
+  books = [],
+  maxWidth = "4xl",
+  visibleCards = 3,
+  className = ""
+} = Astro.props;
+
+// Datos por defecto mejorados
+const defaultBooks = [
+  {
+    id: 1,
+    title: "PIZARNIK",
+    author: "Edición Completa",
+    cover: "/src/assets/img/libros/pizarn.webp",
+    url: "/libros/ListaLibros/",
+    description: "Una edición completa de la obra poética de Alejandra Pizarnik, una de las voces más importantes de la literatura argentina."
+  },
+  {
+    id: 2,
+    title: "Llámame por tu nombre",
+    author: "André Aciman",
+    cover: "/src/assets/img/libros/pizarn.webp",
+    url: "/libros/ListaLibros/",
+    description: "Una emotiva historia de amor y autodescubrimiento ambientada en la Italia de los años 80."
+  },
+  {
+    id: 3,
+    title: "El Italiano",
+    author: "Arturo Pérez-Reverte",
+    cover: "/src/assets/img/libros/pizarn.webp",
+    url: "/libros/ListaLibros/",
+    description: "Una novela histórica que nos transporta a la Segunda Guerra Mundial con la maestría narrativa de Pérez-Reverte."
+  },
+  {
+    id: 4,
+    title: "Línea de Fuego",
+    author: "Arturo Pérez-Reverte",
+    cover: "/src/assets/img/libros/pizarn.webp",
+    url: "/libros/ListaLibros/",
+    description: "Una intensa novela ambientada en la Guerra Civil Española que retrata los horrores y la humanidad en tiempos de conflicto."
+  }
+];
+
+const booksData = books.length > 0 ? books : defaultBooks;
+---
+
+<!-- Contenedor principal del carrusel -->
+<div class={`book-carousel ${className}`} data-carousel-container>
+  <!-- Skeleton loader mejorado -->
+  <div class="carousel-skeleton" id="carousel-skeleton">
+    <div class="skeleton-container">
+      <div class="skeleton-book">
+        <div class="skeleton-cover"></div>
+        <div class="skeleton-title"></div>
+        <div class="skeleton-author"></div>
+      </div>
+      <div class="skeleton-book skeleton-book-tablet">
+        <div class="skeleton-cover"></div>
+        <div class="skeleton-title"></div>
+        <div class="skeleton-author"></div>
+      </div>
+      <div class="skeleton-book skeleton-book-desktop">
+        <div class="skeleton-cover"></div>
+        <div class="skeleton-title"></div>
+        <div class="skeleton-author"></div>
+      </div>
+    </div>
+    <div class="skeleton-discover">
+      <div class="skeleton-text"></div>
+      <div class="skeleton-arrow"></div>
+    </div>
+  </div>
+
+  <!-- Componente React con client:idle para mejor performance -->
+  <BookCarouselComponent 
+    books={booksData}
+    maxWidth={maxWidth}
+    visibleCards={visibleCards}
+    client:idle
+  />
+</div>
+
+
+
+<script>
+  // Script para manejar la transición del skeleton
+  document.addEventListener('astro:page-load', () => {
+    const carousels = document.querySelectorAll('[data-carousel-container]');
+    
+    carousels.forEach((carousel) => {
+      // Observar cuando se hidrata el componente React
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.type === 'attributes' && mutation.attributeName === 'data-hydrated') {
+            const target = mutation.target as Element;
+            if (target.getAttribute('data-hydrated') === 'true') {
+              carousel.classList.add('loaded');
+              observer.disconnect();
+            }
+          }
+        });
+      });
+      
+      // Buscar el componente React dentro del carrusel
+      const reactComponent = carousel.querySelector('[data-hydrated]');
+      if (reactComponent) {
+        if (reactComponent.getAttribute('data-hydrated') === 'true') {
+          carousel.classList.add('loaded');
+        } else {
+          observer.observe(reactComponent, { attributes: true });
+        }
+      }
+    });
+  });
+</script>

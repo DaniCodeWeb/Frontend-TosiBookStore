@@ -1,0 +1,33 @@
+---
+import Head from "../../../layouts/AdminLayout.astro";
+import Footer from "../../../components/Admin/Dashboard/Footer.astro";
+import Topbar from "../../../components/Admin/Dashboard/Topbar";
+import Sidenav from "../../../components/Admin/Dashboard/Sidebar";
+import Scripts from "../../../components/Admin/Usuarios/";
+import Inventory from "../../../components/Admin/Inventario/Inventario"; // componente React
+
+const title = "Gestión de Inventario";
+const path = "../../../dist";
+const mainPage = "inventario";
+const page = "lista";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <Head title={title} path={path} />
+  </head>
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <div class="app-wrapper">
+      <Topbar path={path} />
+      <Sidenav path={path} mainPage={mainPage} page={page} />
+
+      <main class="app-main">
+        <Inventory client:load />
+      </main>
+
+      <Footer />
+    </div>
+    <Scripts path={path} />
+  </body>
+</html>

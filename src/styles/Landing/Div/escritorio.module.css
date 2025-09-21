@@ -1,0 +1,669 @@
+/* desktop.module.css */
+
+/* Separador con cita literaria */
+.quoteDivider {
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.quoteDivider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1' fill-rule='nonzero'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+  opacity: 0.05;
+  animation: float 20s infinite linear;
+}
+
+.quoteContainer {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.quoteIcon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  animation: bounce 2s infinite;
+}
+
+.quoteText {
+  font-size: 1.8rem;
+  font-style: italic;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.quoteAuthor {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+/* Separador con estadísticas */
+.statsDivider {
+  padding: 80px 20px;
+  background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.statsContainer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.statItem {
+  text-align: center;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.statItem:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.statNumber {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  background: linear-gradient(45deg, #fff, #f0f0f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.statLabel {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* Separador con libros flotantes */
+.floatingBooksDivider {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.floatingBooks {
+  position: relative;
+  height: 200px;
+}
+
+.book {
+  position: absolute;
+  font-size: 2.5rem;
+  animation: float 6s ease-in-out infinite;
+}
+
+.book1 {
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.book2 {
+  top: 60%;
+  left: 25%;
+  animation-delay: 1s;
+}
+
+.book3 {
+  top: 10%;
+  right: 30%;
+  animation-delay: 2s;
+}
+
+.book4 {
+  top: 70%;
+  right: 15%;
+  animation-delay: 3s;
+}
+
+.book5 {
+  top: 40%;
+  left: 50%;
+  animation-delay: 4s;
+}
+
+/* Banner promocional */
+.promoBanner {
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+  color: white;
+}
+
+.promoContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 30px;
+}
+
+.promoIcon {
+  font-size: 3rem;
+  animation: pulse 2s infinite;
+}
+
+.promoText h3 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.promoText p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.promoButton {
+  background: white;
+  color: #ff6b6b;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.promoButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Géneros literarios */
+.genresShowcase {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+}
+
+.genresContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.genresTitle {
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+  font-weight: bold;
+}
+
+.genresGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+}
+
+.genreCard {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.genreCard:hover {
+  transform: translateY(-10px) scale(1.05);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.genreIcon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.genreCard span {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* Newsletter */
+.newsletterDivider {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+}
+
+.newsletterContainer {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.newsletterIcon {
+  font-size: 4rem;
+  animation: swing 2s infinite;
+}
+
+.newsletterContent {
+  flex: 1;
+}
+
+.newsletterContent h3 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.newsletterContent p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+.newsletterForm {
+  display: flex;
+  gap: 15px;
+}
+
+.newsletterInput {
+  flex: 1;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  outline: none;
+}
+
+.newsletterButton {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.newsletterButton:hover {
+  background: #ff5252;
+  transform: translateY(-2px);
+}
+
+/* Animaciones */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes swing {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(5deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+}
+
+/* Tablet Styles */
+@media (max-width: 1024px) {
+  .quoteDivider {
+    padding: 50px 15px;
+  }
+  
+  .quoteIcon {
+    font-size: 2.5rem;
+  }
+  
+  .quoteText {
+    font-size: 1.6rem;
+  }
+  
+  .statsDivider {
+    padding: 60px 15px;
+  }
+  
+  .statsContainer {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+  
+  .statItem {
+    padding: 25px;
+  }
+  
+  .statNumber {
+    font-size: 2.5rem;
+  }
+  
+  .floatingBooksDivider {
+    padding: 80px 15px;
+  }
+  
+  .floatingBooks {
+    height: 150px;
+  }
+  
+  .book {
+    font-size: 2rem;
+  }
+  
+  .promoBanner {
+    padding: 50px 15px;
+  }
+  
+  .promoContent {
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+  }
+  
+  .promoIcon {
+    font-size: 2.5rem;
+  }
+  
+  .promoText h3 {
+    font-size: 1.8rem;
+  }
+  
+  .genresShowcase {
+    padding: 60px 15px;
+  }
+  
+  .genresTitle {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+  }
+  
+  .genresGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+  }
+  
+  .genreCard {
+    padding: 25px;
+  }
+  
+  .genreIcon {
+    font-size: 2rem;
+  }
+  
+  .newsletterDivider {
+    padding: 60px 15px;
+  }
+  
+  .newsletterContainer {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+  
+  .newsletterIcon {
+    font-size: 3.5rem;
+  }
+  
+  .newsletterContent h3 {
+    font-size: 2rem;
+  }
+  
+  .newsletterForm {
+    justify-content: center;
+  }
+  
+  .newsletterInput {
+    min-width: 300px;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .quoteDivider {
+    padding: 40px 10px;
+  }
+  
+  .quoteIcon {
+    font-size: 2rem;
+  }
+  
+  .quoteText {
+    font-size: 1.4rem;
+  }
+  
+  .quoteAuthor {
+    font-size: 1rem;
+  }
+  
+  .statsDivider {
+    padding: 50px 10px;
+  }
+  
+  .statsContainer {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .statItem {
+    padding: 20px;
+  }
+  
+  .statNumber {
+    font-size: 2.2rem;
+  }
+  
+  .statLabel {
+    font-size: 1.1rem;
+  }
+  
+  .floatingBooksDivider {
+    padding: 60px 10px;
+  }
+  
+  .floatingBooks {
+    height: 120px;
+  }
+  
+  .book {
+    font-size: 1.8rem;
+  }
+  
+  .promoBanner {
+    padding: 40px 10px;
+  }
+  
+  .promoContent {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  
+  .promoIcon {
+    font-size: 2rem;
+  }
+  
+  .promoText h3 {
+    font-size: 1.6rem;
+  }
+  
+  .promoText p {
+    font-size: 1.1rem;
+  }
+  
+  .promoButton {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+  
+  .genresShowcase {
+    padding: 50px 10px;
+  }
+  
+  .genresTitle {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+  
+  .genresGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  
+  .genreCard {
+    padding: 20px;
+  }
+  
+  .genreIcon {
+    font-size: 1.8rem;
+  }
+  
+  .genreCard span {
+    font-size: 1rem;
+  }
+  
+  .newsletterDivider {
+    padding: 50px 10px;
+  }
+  
+  .newsletterContainer {
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+  }
+  
+  .newsletterIcon {
+    font-size: 3rem;
+  }
+  
+  .newsletterContent h3 {
+    font-size: 1.8rem;
+  }
+  
+  .newsletterContent p {
+    font-size: 1.1rem;
+  }
+  
+  .newsletterForm {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .newsletterInput {
+    width: 100%;
+    max-width: 300px;
+    min-width: unset;
+  }
+  
+  .newsletterButton {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 480px) {
+  .quoteDivider {
+    padding: 30px 5px;
+  }
+  
+  .quoteText {
+    font-size: 1.2rem;
+  }
+  
+  .statsDivider {
+    padding: 40px 5px;
+  }
+  
+  .floatingBooksDivider {
+    padding: 50px 5px;
+  }
+  
+  .floatingBooks {
+    height: 100px;
+  }
+  
+  .book {
+    font-size: 1.5rem;
+  }
+  
+  .promoBanner {
+    padding: 30px 5px;
+  }
+  
+  .promoText h3 {
+    font-size: 1.4rem;
+  }
+  
+  .genresShowcase {
+    padding: 40px 5px;
+  }
+  
+  .genresTitle {
+    font-size: 1.6rem;
+  }
+  
+  .genresGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .newsletterDivider {
+    padding: 40px 5px;
+  }
+  
+  .newsletterContent h3 {
+    font-size: 1.6rem;
+  }
+  
+  .newsletterInput {
+    max-width: 250px;
+  }
+}

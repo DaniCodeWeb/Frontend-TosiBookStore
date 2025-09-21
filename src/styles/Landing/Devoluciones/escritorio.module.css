@@ -1,0 +1,266 @@
+/* File: src/styles/PoliticaDevoluciones/escritorio.module.css */
+
+/* Variables específicas para escritorio */
+:root {
+  --espaciado-seccion-desktop: 3rem;
+  --espaciado-contenedor-desktop: 1rem;
+  --radio-bordes-desktop: 0.75rem;
+  --sombra-tarjeta-desktop: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --sombra-hover-desktop: 0 32px 64px -12px rgba(0, 0, 0, 0.4);
+  --espaciado-interno-desktop: 2.5rem;
+  --tamaño-titulo-desktop: 2.25rem;
+  --tamaño-subtitulo-desktop: 1.875rem;
+  --tamaño-descripcion-desktop: 1.125rem;
+  --ancho-imagen-desktop: 400px;
+  --alto-imagen-desktop: 300px;
+}
+
+/* Sección principal */
+.seccion {
+  padding: var(--espaciado-seccion-desktop) var(--espaciado-contenedor-desktop);
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+}
+
+.contenedor {
+  max-width: 80rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Botón de volver */
+.contenedorBoton {
+  margin-bottom: 2rem;
+}
+
+.botonVolver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #475569;
+  color: white;
+  border: none;
+  border-radius: var(--radio-bordes-desktop);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.botonVolver:hover {
+  background-color: #334155;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 12px -3px rgba(0, 0, 0, 0.2);
+}
+
+.botonVolver:focus {
+  outline: none;
+  outline: 2px solid blue; /* Similar a ring */
+  margin: 2px; /* Similar a ring-offset */
+}
+
+.iconoVolver {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.textoVolver {
+  font-size: 1rem;
+}
+
+/* Título principal */
+.titulo {
+  font-size: var(--tamaño-titulo-desktop);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #1e293b;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Tarjeta principal mejorada */
+.tarjeta {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: var(--radio-bordes-desktop);
+  box-shadow: var(--sombra-tarjeta-desktop);
+  overflow: hidden;
+  width: 90%;
+  margin: 0 auto;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.tarjeta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ef4444 0%, #f97316 25%, #eab308 50%, #22c55e 75%, #3b82f6 100%);
+}
+
+.contenidoTarjeta {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: stretch;
+  min-height: 500px;
+}
+
+/* Contenedor de imagen (lado derecho) */
+.contenedorImagen {
+  width: 45%;
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaciado-interno-desktop);
+  position: relative;
+}
+
+.contenedorImagen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23fecaca' fill-opacity='0.3'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+  opacity: 0.5;
+}
+
+.imagen {
+  border-radius: var(--radio-bordes-desktop);
+  object-fit: cover;
+  width: var(--ancho-imagen-desktop);
+  height: var(--alto-imagen-desktop);
+  transition: all 0.4s ease;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.imagen:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Contenedor de texto (lado izquierdo) */
+.contenedorTexto {
+  width: 55%;
+  padding: var(--espaciado-interno-desktop);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.9) 100%);
+}
+
+/* Etiqueta de estado mejorada */
+.etiqueta {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #991b1b;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 auto 1.5rem;
+  border: 1px solid #fca5a5;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Subtítulo mejorado */
+.subtitulo {
+  font-size: var(--tamaño-subtitulo-desktop);
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Descripción mejorada */
+.descripcion {
+  font-size: var(--tamaño-descripcion-desktop);
+  color: #475569;
+  line-height: 1.75;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+/* Contenido adicional */
+.contenidoAdicional {
+  margin-top: 2rem;
+}
+
+.puntoImportante {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-radius: var(--radio-bordes-desktop);
+  border-left: 4px solid #f59e0b;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.iconoAdvertencia {
+  width: 2rem;
+  height: 2rem;
+  color: #d97706;
+  flex-shrink: 0;
+}
+
+.textoImportante {
+  font-size: 1rem;
+  color: #92400e;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Efectos de hover mejorados */
+.tarjeta:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--sombra-hover-desktop);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Respetar preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .imagen,
+  .tarjeta,
+  .botonVolver {
+    transition: none;
+  }
+  
+  .imagen:hover,
+  .tarjeta:hover,
+  .botonVolver:hover {
+    transform: none;
+  }
+}
+
+/* Responsive para pantallas muy grandes */
+@media (min-width: 1536px) {
+  .contenedor {
+    max-width: 90rem;
+  }
+  
+  :root {
+    --tamaño-titulo-desktop: 2.5rem;
+    --tamaño-subtitulo-desktop: 2.25rem;
+    --tamaño-descripcion-desktop: 1.25rem;
+    --ancho-imagen-desktop: 450px;
+    --alto-imagen-desktop: 350px;
+  }
+}

@@ -1,0 +1,153 @@
+/* FooterTablet.module.css */
+.footer {
+  animation: fadeInUp 0.6s ease;
+  background-color: #1f2937;
+  color: #f9fafb;
+  padding: 3rem 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 768px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  width: 100%;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: 1.625rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.socialIcons {
+  display: flex;
+  gap: 1.125rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.iconLink {
+  transition: transform 0.3s ease, color 0.3s ease;
+  color: #d1d5db;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem;
+  border-radius: 6px;
+}
+
+.iconLink:hover {
+  transform: translateY(-4px);
+  color: #ffffff;
+  background-color: rgba(75, 85, 99, 0.15);
+}
+
+.icon {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  width: 100%;
+}
+
+.link {
+  font-size: 0.95rem;
+  color: #d1d5db;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.4;
+  padding: 0.375rem 0;
+}
+
+.link:hover {
+  color: #ffffff;
+}
+
+.address {
+  font-size: 0.95rem;
+  color: #d1d5db;
+  line-height: 1.6;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.bottom {
+  border-top: 1px solid #374151;
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  text-align: center;
+  font-size: 0.825rem;
+  color: #9ca3af;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.4;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ajustes específicos para tablets más pequeñas */
+@media (max-width: 640px) {
+  .footer {
+    padding: 2.5rem 1.5rem;
+  }
+  
+  .grid {
+    gap: 2rem;
+  }
+  
+  .title {
+    font-size: 1.5rem;
+  }
+  
+  .text, .link, .address {
+    font-size: 0.9rem;
+  }
+  
+  .icon {
+    width: 28px;
+    height: 28px;
+  }
+}

@@ -1,0 +1,85 @@
+/* src/styles/Suscripcion/movil.module.css */
+.section {
+    position: relative;
+    width: 100%;
+    padding: 3rem 1rem;
+    color: white;
+    overflow: hidden;
+    text-align: center;
+    font-family: "Inter", sans-serif;
+  }
+  
+  .background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 58, 138, 0.72);
+  }
+  
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 90%;
+    margin: 0 auto;
+  }
+  
+  .title {
+    font-size: 1.625rem;
+    font-weight: bold;
+    margin-bottom: 0.75rem;
+  }
+  
+  .text {
+    color: #dbeafe;
+    font-size: 0.9375rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .input {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: none;
+    background: #f8fafc;
+    font-size: 0.95rem;
+    color: #1f2937;
+    outline: none;
+  }
+  
+  .input:focus {
+    box-shadow: 0 0 0 2px #3b82f6;
+  }
+  
+  .button {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background: #facc15;
+    color: #1f2937;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .button:hover {
+    background: #fbbf24;
+    transform: translateY(-2px);
+  }
+  

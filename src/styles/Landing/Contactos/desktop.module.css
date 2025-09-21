@@ -1,0 +1,103 @@
+/* src/styles/Suscripcion/escritorio.module.css */
+.section {
+    position: relative;
+    width: 100%;
+    margin-bottom: 2rem;
+    padding: 6rem 0;
+    color: white;
+    overflow: hidden;
+    text-align: center;
+    font-family: "Inter", sans-serif;
+  }
+  
+  .background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 58, 138, 0.65);
+  }
+  
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 60%;
+    margin: 0 auto;
+  }
+  
+  .title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+  
+  .text {
+    color: #dbeafe;
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+  
+  .form {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: nowrap;
+    max-width: 700px;
+    margin-inline: auto;
+  }
+  
+  .input {
+    padding: 0.875rem 1.25rem;
+    border-radius: 0.625rem;
+    background: #f8fafc;
+    color: #1f2937;
+    border: none;
+    font-size: 1.0625rem;
+    min-width: 250px;
+    outline: none;
+  }
+  
+  .input:focus {
+    box-shadow: 0 0 0 2px #3b82f6;
+  }
+  
+  .button {
+    padding: 0.875rem 2.25rem;
+    border-radius: 0.625rem;
+    background: #facc15;
+    color: #1f2937;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .button:hover {
+    background: #fbbf24;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 6px 20px rgba(251, 191, 36, 0.5);
+  }
+  
+  @keyframes fadeSlideIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  
+  .section,
+  .section * {
+    animation: fadeSlideIn 0.5s ease-out both;
+  }
+  

@@ -1,0 +1,312 @@
+/* src/styles/Landing/Envios/tablet.module.css */
+
+.seccion {
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  min-height: 100vh;
+}
+
+.contenedor {
+  max-width: 768px;
+  margin: 0 auto;
+}
+
+.titulo {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  text-align: center;
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+
+/* Card Principal */
+.cardPrincipal {
+  background: white;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+}
+
+.contenidoCard {
+  padding: 2rem;
+}
+
+.contenidoCardFlex {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Imagen */
+.contenedorImagen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imagenEnvio {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenido de texto */
+.contenidoTexto {
+  flex: 1;
+}
+
+.subtitulo {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 1rem;
+}
+
+.descripcion {
+  font-size: 1.125rem;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* Tiempos de entrega */
+.seccionTiempos {
+  margin-bottom: 2rem;
+}
+
+.tituloTiempos {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 1.25rem;
+}
+
+.listaTiempos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.itemTiempo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: #f1f5f9;
+  border-radius: 0.75rem;
+  border-left: 4px solid #3b82f6;
+  transition: all 0.2s ease;
+}
+
+.itemTiempo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.region {
+  font-weight: 500;
+  color: #1e293b;
+  font-size: 1rem;
+}
+
+.tiempo {
+  font-weight: 600;
+  color: #3b82f6;
+  font-size: 1rem;
+}
+
+/* Envío gratis */
+.seccionEnvioGratis {
+  margin-bottom: 2rem;
+}
+
+.contenidoEnvioGratis {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 1rem;
+  color: white;
+  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);
+}
+
+.iconoEnvioGratis {
+  flex-shrink: 0;
+}
+
+.svgIcono {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.textoEnvioGratis {
+  flex: 1;
+}
+
+.tituloEnvioGratis {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.descripcionEnvioGratis {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Seguimiento */
+.seccionSeguimiento {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #fef3c7;
+  border-radius: 1rem;
+  border: 1px solid #fbbf24;
+}
+
+.iconoSeguimiento {
+  width: 2rem;
+  height: 2rem;
+  color: #d97706;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.textoSeguimiento {
+  font-size: 1rem;
+  color: #92400e;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Sección de rastreo */
+.seccionRastreo {
+  margin-bottom: 2.5rem;
+}
+
+.tituloRastreo {
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: #1e293b;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.contenedorRastreo {
+  background: white;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.cardRastreo {
+  padding: 2rem;
+}
+
+.listaRastreo {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.pasoRastreo {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  position: relative;
+}
+
+.numeroPaso {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+}
+
+.descripcionPaso {
+  flex: 1;
+  font-size: 1rem;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+  padding-top: 0.5rem;
+}
+
+/* Sección de contacto */
+.seccionContacto {
+  text-align: center;
+  background: white;
+  padding: 2.5rem 2rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.tituloContacto {
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 1.25rem;
+}
+
+.descripcionContacto {
+  font-size: 1.125rem;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.botonContacto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  text-decoration: none;
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  font-weight: 500;
+  font-size: 1.125rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+}
+
+.botonContacto:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+}
+
+.botonContacto:active {
+  transform: translateY(-1px);
+}
+
+.iconoContacto {
+  width: 1.5rem;
+  height: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.botonContacto:hover .iconoContacto {
+  transform: translateX(3px);
+}

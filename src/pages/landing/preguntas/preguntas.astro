@@ -1,0 +1,32 @@
+---
+// File: src/pages/landing/faqs/preguntasFrecuentes.astro
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { datosFaqs } from '../../../data/preguntas/datosFaqs';
+import PreguntasFrecuentes from '../../../components/Preguntas/PreguntasFrecuentes';
+---
+
+<MainLayout 
+  titulo="Preguntas Frecuentes"
+  descripcion="Encuentra respuestas a las preguntas más comunes sobre nuestros productos, pedidos, envíos y más. Resuelve tus dudas rápidamente."
+  palabrasClave="preguntas frecuentes, FAQ, ayuda, soporte, pedidos, envíos, devoluciones, TOSI"
+>
+  <PreguntasFrecuentes 
+    client:load 
+    infoFaqs={datosFaqs}
+  />
+</MainLayout>
+
+<script>
+  // Script para funcionalidades adicionales si las necesitas
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('Preguntas Frecuentes cargadas');
+    
+    // Analítica o tracking si es necesario
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'page_view', {
+        page_title: 'Preguntas Frecuentes',
+        page_location: window.location.href
+      });
+    }
+  });
+</script>

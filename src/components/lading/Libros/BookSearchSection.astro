@@ -1,0 +1,23 @@
+---
+import { featuredBooks } from '../../../data/bookData';
+import BookSearch from './BookSearch';
+---
+
+<BookSearch client:load books={featuredBooks} />
+
+<script>
+  import { initBookSearch } from '../../../scripts/Landing/LibrosLanding/BookSearch';
+  import { featuredBooks } from '../../../data/bookData';
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const searchManager = initBookSearch(
+      featuredBooks,
+      'input[type="text"]',
+      '.books-grid'
+    );
+
+    searchManager.onSearch((filteredBooks) => {
+      console.log(`Se encontraron ${filteredBooks.length} libros`);
+    });
+  });
+</script>

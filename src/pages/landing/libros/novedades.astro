@@ -1,0 +1,418 @@
+---
+// File: src/pages/landing/libros/novedades.astro
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { datosNovedades } from '../../../data/libros/datosNovedades';
+import NovedadesLibros from '../../../components/Libros/NovedadesLibros';
+
+// Definir tipos para mejor TypeScript
+interface Libro {
+  title: string;
+  author: string;
+  cover: string;
+  fechaLanzamiento: string;
+  price: string;
+  stock?: number;
+  category: string;
+}
+
+interface DatosNovedades {
+  titulo: string;
+  descripcionPagina: string;
+  libros: Libro[];
+  filtros: {
+    categorias: string[];
+  };
+}
+
+// Generar palabras clave dinámicamente
+const palabrasClave = [
+  'novedades literarias', 'últimos libros', 'nuevos lanzamientos', 'librería TOSI',
+  'preventas libros', 'bestsellers recientes', 'libros 2024', 'literatura nueva',
+  ...(datosNovedades as DatosNovedades).filtros.categorias.map((cat: string) => `nuevos ${cat}`),
+  'reservar libros', 'próximos lanzamientos'
+].join(', ');
+
+// Obtener estadísticas para el SEO
+const librosRecientes = (datosNovedades as DatosNovedades).libros.filter((libro: Libro) => {
+  const fechaLibro = new Date(libro.fechaLanzamiento);
+  const fechaLimite = new Date();
+  fechaLimite.setDate(fechaLimite.getDate() - 30);
+  return fechaLibro >= fechaLimite && fechaLibro <= new Date();
+});
+
+const proximosLanzamientos = (datosNovedades as DatosNovedades).libros.filter((libro: Libro) => 
+  new Date(libro.fechaLanzamiento) > new Date()
+);
+
+// Datos estructurados para SEO
+const datosEstructurados = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": (datosNovedades as DatosNovedades).titulo,
+  "description": (datosNovedades as DatosNovedades).descripcionPagina,
+  "url": "https://libreria-tosi.com/libros/novedades",
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": (datosNovedades as DatosNovedades).libros.length,
+    "itemListElement": (datosNovedades as DatosNovedades).libros.slice(0, 10).map((libro: Libro, index: number) => ({
+      "@type": "Book",
+      "position": index + 1,
+      "name": libro.title,
+      "author": {
+        "@type": "Person",
+        "name": libro.author
+      },
+      "image": libro.cover,
+      "datePublished": libro.fechaLanzamiento,
+      "offers": {
+        "@type": "Offer",
+        "price": libro.price.replace(/\D/g, ''),
+        "priceCurrency": "BOB",
+        "availability": libro.stock === 0 
+          ? "https://schema.org/PreOrder"
+          : libro.stock && libro.stock > 0 
+            ? "https://schema.org/InStock" 
+            : "https://schema.org/OutOfStock"
+      },
+      "genre": libro.category
+    }))
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Librería TOSI",
+    "url": "https://libreria-tosi.com"
+  }
+};
+
+// Meta descripción dinámica
+const metaDescripcion = `${(datosNovedades as DatosNovedades).descripcionPagina} ${librosRecientes.length} nuevos títulos este mes, ${proximosLanzamientos.length} próximos lanzamientos.`;
+---
+
+<MainLayout
+  titulo={`${(datosNovedades as DatosNovedades).titulo} | Librería TOSI`}
+  descripcion={metaDescripcion}
+  palabrasClave={palabrasClave}
+  imagenOg="/assets/img/og/novedades-libros.jpg"
+  tipoOg="website"
+>
+  <NovedadesLibros 
+    client:load 
+    datosNovedades={datosNovedades} 
+  />
+  
+  <!-- Script para insertar datos estructurados -->
+  <script type="application/ld+json" set:html={JSON.stringify(datosEstructurados)}></script>
+</MainLayout>
+
+<script>
+  // Script para funcionalidades específicas de novedades
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('📚✨ Novedades Literarias cargadas');
+    
+    // Análisis de performance específico para novedades
+    if (typeof performance !== 'undefined') {
+      window.addEventListener('load', () => {
+        const navigationTiming = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+        console.log('📊 Métricas novedades:', {
+          domContentLoaded: navigationTiming.domContentLoadedEventEnd - navigationTiming.domInteractive,
+          loadComplete: navigationTiming.loadEventEnd - navigationTiming.domInteractive
+        });
+      });
+    }
+    
+    // Analítica específica para novedades
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'page_view', {
+        page_title: 'Novedades Literarias',
+        page_location: window.location.href,
+        page_path: '/libros/novedades',
+        custom_parameters: {
+          section: 'novedades',
+          total_items: document.querySelectorAll('[data-libro-id]').length
+        }
+      });
+    }
+    
+    // Función para rastrear interacciones específicas de novedades
+    const rastrearInteraccionNovedad = (accion: string, libroId: string, tipoNovedad: string) => {
+      console.log(`📈 Novedad: ${accion} - ${libroId} (${tipoNovedad})`);
+      
+      if (typeof gtag !== 'undefined') {
+        gtag('event', accion, {
+          content_id: libroId,
+          content_type: 'new_book',
+          custom_parameters: {
+            book_type: tipoNovedad,
+            section: 'novedades'
+          }
+        });
+      }
+    };
+    
+    // Observar interacciones con novedades
+    document.addEventListener('click', (e) => {
+      const cardLibro = (e.target as Element).closest('[data-libro-id]');
+      if (cardLibro) {
+        const libroId = cardLibro.getAttribute('data-libro-id')!;
+        const badges = cardLibro.querySelectorAll('[class*="badge"]');
+        let tipoNovedad = 'standard';
+        
+        // Determinar tipo de novedad basado en badges
+        badges.forEach(badge => {
+          if (badge.textContent?.includes('Nuevo')) tipoNovedad = 'recent';
+          if (badge.textContent?.includes('Bestseller')) tipoNovedad = 'bestseller';
+          if (badge.textContent?.includes('días')) tipoNovedad = 'upcoming';
+          if (badge.textContent?.includes('Preventa')) tipoNovedad = 'preorder';
+        });
+        
+        if ((e.target as Element).closest('button[aria-label*="Reservar"]')) {
+          rastrearInteraccionNovedad('add_to_preorder', libroId, tipoNovedad);
+        } else if ((e.target as Element).closest('button[aria-label*="Agregar"]')) {
+          rastrearInteraccionNovedad('add_to_cart', libroId, tipoNovedad);
+        } else if ((e.target as Element).closest('button[aria-label*="Ver detalles"]')) {
+          rastrearInteraccionNovedad('view_details', libroId, tipoNovedad);
+        }
+      }
+    });
+    
+    // Función para notificaciones específicas de novedades
+    const mostrarNotificacionNovedad = (mensaje: string, tipo: 'success' | 'info' | 'warning' = 'success') => {
+      const colores = {
+        success: '#10B981',
+        info: '#3B82F6',
+        warning: '#F59E0B'
+      };
+      
+      const iconos = {
+        success: '✨',
+        info: 'ℹ️',
+        warning: '⚠️'
+      };
+      
+      const notificacion = document.createElement('div');
+      notificacion.className = 'notificacion-novedad';
+      notificacion.innerHTML = `
+        <span style="margin-right: 8px; font-size: 16px;">${iconos[tipo]}</span>
+        ${mensaje}
+      `;
+      notificacion.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${colores[tipo]};
+        color: white;
+        padding: 12px 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 1000;
+        font-weight: 500;
+        max-width: 300px;
+        animation: slideInRight 0.3s ease;
+        display: flex;
+        align-items: center;
+      `;
+      
+      document.body.appendChild(notificacion);
+      
+      setTimeout(() => {
+        notificacion.style.animation = 'slideOutRight 0.3s ease forwards';
+        setTimeout(() => notificacion.remove(), 300);
+      }, tipo === 'warning' ? 5000 : 3000);
+    };
+    
+    // Verificar si ya existe la función global antes de sobrescribirla
+    if (typeof window.mostrarNotificacionCarrito === 'undefined') {
+      window.mostrarNotificacionCarrito = (mensaje: string) => {
+        mostrarNotificacionNovedad(`${mensaje} 📚`, 'success');
+      };
+    }
+    
+    // Configurar recordatorios para próximos lanzamientos
+    const configurarRecordatoriosLanzamientos = () => {
+      const proximosLanzamientos = document.querySelectorAll('[class*="cardProximo"]');
+      
+      proximosLanzamientos.forEach((card) => {
+        const botonReservar = card.querySelector('button[aria-label*="Reservar"]');
+        if (botonReservar) {
+          botonReservar.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const titulo = card.querySelector('[data-titulo]')?.textContent || 'este libro';
+            
+            // Aquí podrías integrar con un sistema de notificaciones
+            mostrarNotificacionNovedad(
+              `Te notificaremos cuando "${titulo}" esté disponible`,
+              'info'
+            );
+            
+            // Simular guardado de recordatorio
+            try {
+              const recordatorios = JSON.parse(localStorage.getItem('recordatoriosLanzamientos') || '[]');
+              const libroId = card.getAttribute('data-libro-id');
+              
+              if (!recordatorios.includes(libroId)) {
+                recordatorios.push(libroId);
+                localStorage.setItem('recordatoriosLanzamientos', JSON.stringify(recordatorios));
+              }
+            } catch (e) {
+              console.warn('No se pudo guardar el recordatorio');
+            }
+          });
+        }
+      });
+    };
+    
+    // Configurar recordatorios después de que el componente se monte
+    setTimeout(configurarRecordatoriosLanzamientos, 1500);
+    
+    // Actualizar badges de "nuevo" dinámicamente
+    const actualizarBadgesNuevos = () => {
+      const cardsRecientes = document.querySelectorAll('[class*="cardReciente"]');
+      const ahora = new Date();
+      
+      cardsRecientes.forEach((card) => {
+        const badgeNuevo = card.querySelector('[class*="badgeNuevo"]');
+        if (badgeNuevo) {
+          // Aquí podrías agregar lógica para actualizar el badge basado en la fecha
+          // Por ejemplo, cambiar "¡Nuevo!" por "Reciente" después de cierto tiempo
+        }
+      });
+    };
+    
+    // Funcionalidad de filtros rápidos con teclado
+    document.addEventListener('keydown', (e) => {
+      // Alt + R para filtrar solo recientes
+      if (e.altKey && e.key === 'r') {
+        e.preventDefault();
+        const tipoSelect = document.getElementById('tipo') as HTMLSelectElement;
+        if (tipoSelect) {
+          tipoSelect.value = 'recientes';
+          tipoSelect.dispatchEvent(new Event('change'));
+          mostrarNotificacionNovedad('Filtrando solo lanzamientos recientes', 'info');
+        }
+      }
+      
+      // Alt + P para filtrar próximos
+      if (e.altKey && e.key === 'p') {
+        e.preventDefault();
+        const tipoSelect = document.getElementById('tipo') as HTMLSelectElement;
+        if (tipoSelect) {
+          tipoSelect.value = 'proximamente';
+          tipoSelect.dispatchEvent(new Event('change'));
+          mostrarNotificacionNovedad('Mostrando próximos lanzamientos', 'info');
+        }
+      }
+      
+      // Alt + B para filtrar bestsellers
+      if (e.altKey && e.key === 'b') {
+        e.preventDefault();
+        const tipoSelect = document.getElementById('tipo') as HTMLSelectElement;
+        if (tipoSelect) {
+          tipoSelect.value = 'bestsellers';
+          tipoSelect.dispatchEvent(new Event('change'));
+          mostrarNotificacionNovedad('Mostrando solo bestsellers', 'info');
+        }
+      }
+    });
+    
+    // Mostrar atajos de teclado en consola para desarrolladores
+    console.log(`
+🎯 Atajos de teclado para Novedades:
+• Alt + R: Filtrar recientes
+• Alt + P: Próximos lanzamientos  
+• Alt + B: Bestsellers
+• Ctrl/Cmd + K: Enfocar filtros
+• Escape: Limpiar filtros
+    `);
+    
+    // Configurar lazy loading específico para imágenes de novedades
+    const configurarLazyLoadingNovedades = () => {
+      const imagenesNovedades = document.querySelectorAll('img[loading="lazy"]');
+      
+      if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const img = entry.target as HTMLImageElement;
+              
+              // Agregar animación específica para novedades
+              img.style.transition = 'all 0.3s ease';
+              img.style.opacity = '0';
+              
+              img.addEventListener('load', () => {
+                img.style.opacity = '1';
+                img.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                  img.style.transform = 'scale(1)';
+                }, 200);
+              }, { once: true });
+              
+              imageObserver.unobserve(img);
+            }
+          });
+        }, {
+          rootMargin: '100px' // Cargar con más anticipación para novedades
+        });
+        
+        imagenesNovedades.forEach(img => imageObserver.observe(img));
+      }
+    };
+    
+    setTimeout(configurarLazyLoadingNovedades, 1000);
+    
+    // Sistema de favoritos específico para novedades
+    const gestionarFavoritosNovedades = () => {
+      // Esta funcionalidad se puede expandir en el futuro
+      console.log('Sistema de favoritos para novedades listo');
+    };
+    
+    gestionarFavoritosNovedades();
+  });
+  
+  // Declaraciones TypeScript mejoradas
+  declare global {
+    interface Window {
+      mostrarNotificacionCarrito?: (mensaje: string) => void;
+    }
+    function gtag(command: string, action: string, parameters?: any): void;
+  }
+</script>
+
+<style>
+  /* Estilos específicos para notificaciones de novedades */
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideOutRight {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+  
+  /* Efectos hover específicos para novedades */
+  .notificacion-novedad {
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Animación sutil para cards de novedades */
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 5px rgba(16, 185, 129, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    }
+  }
+</style>

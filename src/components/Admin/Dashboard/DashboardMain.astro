@@ -1,0 +1,21 @@
+---
+import { dashboardStats, recentProducts } from '../../../data/admin/dashboardData';
+
+interface Props {
+  title?: string;
+  currentPage?: string;
+}
+
+const { title = "Panel de control", currentPage = "dashboard" } = Astro.props;
+---
+
+<DashboardMain 
+  client:idle 
+  title={title}
+  currentPage={currentPage}
+/>
+
+<script>
+  import '../../../scripts/admin/dashboard.ts';
+</script>
+

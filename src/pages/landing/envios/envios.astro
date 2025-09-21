@@ -1,0 +1,47 @@
+---
+// File: src/pages/landing/envios/informacion-envios.astro
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { datosEnvios } from '../../../data/envios/datosEnvios';
+import InformacionEnvios from '../../../components/Envios/InformacionEnvios';
+---
+
+<MainLayout 
+  titulo="Información de Envíos"
+  descripcion="Conoce nuestros tiempos de entrega, costos de envío y cómo rastrear tu pedido. Envíos a todo el país con seguimiento incluido."
+  palabrasClave="envíos, delivery, tiempos entrega, seguimiento, envío gratis, logística, TOSI"
+>
+  <InformacionEnvios 
+    client:load 
+    infoEnvios={datosEnvios}
+  />
+</MainLayout>
+
+<script>
+  // Script para funcionalidades adicionales
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('Información de Envíos cargada');
+    
+    // Analítica o tracking si es necesario
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'page_view', {
+        page_title: 'Información de Envíos',
+        page_location: window.location.href
+      });
+    }
+    
+    // Funcionalidad para smooth scroll a secciones específicas
+    const enlaces = document.querySelectorAll('a[href^="#"]') as NodeListOf<HTMLAnchorElement>;
+    enlaces.forEach((enlace: HTMLAnchorElement) => {
+      enlace.addEventListener('click', (e: Event) => {
+        e.preventDefault();
+        const href = enlace.getAttribute('href');
+        if (href) {
+          const objetivo = document.querySelector(href);
+          if (objetivo) {
+            objetivo.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  });
+</script>

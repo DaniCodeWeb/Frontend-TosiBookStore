@@ -1,0 +1,381 @@
+/* styles/admin/users/movil.module.css */
+
+.container {
+  width: 100%;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+/* Tarjeta de filtros - Mobile */
+.filtersCard {
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+}
+
+.filtersRow {
+  margin: 0;
+}
+
+.searchCol,
+.filterCol,
+.applyCol {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.applyCol {
+  margin-bottom: 0;
+}
+
+.searchCol .input-group {
+  display: flex;
+  width: 100%;
+}
+
+.searchCol .input-group input {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: 0;
+  font-size: 1rem;
+  padding: 0.75rem;
+  height: 48px; /* Touch-friendly height */
+}
+
+.searchCol .input-group button {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 1px solid #ced4da;
+  padding: 0.75rem;
+  min-width: 60px;
+  height: 48px;
+}
+
+.filterCol select,
+.applyCol button {
+  height: 48px;
+  font-size: 1rem;
+  padding: 0.75rem;
+}
+
+/* Tarjeta de tabla - Mobile: Vista de tarjetas en lugar de tabla */
+.tableCard {
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.tableContainer {
+  padding: 0;
+}
+
+/* Ocultar tabla tradicional en mobile */
+.table {
+  display: none;
+}
+
+/* Vista de tarjetas para mobile */
+.mobileCardView {
+  display: block;
+}
+
+.userCard {
+  border-bottom: 1px solid #dee2e6;
+  padding: 1rem;
+  background: white;
+  transition: background-color 0.2s ease;
+}
+
+.userCard:hover {
+  background-color: #f8f9fa;
+}
+
+.userCard:last-child {
+  border-bottom: none;
+}
+
+.userCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.userCardTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #212529;
+}
+
+.userCardId {
+  font-size: 0.875rem;
+  color: #6c757d;
+  background: #f8f9fa;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.userCardInfo {
+  margin-bottom: 1rem;
+}
+
+.userCardInfoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f8f9fa;
+}
+
+.userCardInfoItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.userCardLabel {
+  font-weight: 500;
+  color: #495057;
+  font-size: 0.9rem;
+}
+
+.userCardValue {
+  font-size: 0.9rem;
+  color: #212529;
+  text-align: right;
+  max-width: 60%;
+  word-break: break-word;
+}
+
+.userCardActions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f8f9fa;
+}
+
+.userCardActions .btn {
+  flex: 1;
+  max-width: 80px;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  touch-action: manipulation;
+}
+
+.userCardActions .btn i {
+  font-size: 1rem;
+}
+
+/* Badges adaptados para mobile */
+.userCard .badge {
+  font-size: 0.8rem;
+  padding: 0.4em 0.8em;
+  font-weight: 500;
+  border-radius: 0.375rem;
+}
+
+/* Paginación adaptada para mobile */
+.tableCard .card-footer {
+  padding: 1rem;
+  text-align: center;
+}
+
+.tableCard .card-footer .pagination {
+  margin: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.tableCard .card-footer .pagination .page-item {
+  margin: 0.125rem;
+}
+
+.tableCard .card-footer .pagination .page-link {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  min-width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+}
+
+/* Estado vacío */
+.emptyState {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #6c757d;
+}
+
+.emptyState i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.emptyState h4 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.emptyState p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Mejoras de accesibilidad para mobile */
+.userCard:focus-within {
+  outline: 2px solid #0d6efd;
+  outline-offset: -2px;
+  background-color: rgba(13, 110, 253, 0.05);
+}
+
+.userCardActions .btn:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Animaciones para mobile */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.userCard {
+  animation: slideInUp 0.3s ease-out;
+  animation-fill-mode: both;
+}
+
+.userCard:nth-child(1) { animation-delay: 0.05s; }
+.userCard:nth-child(2) { animation-delay: 0.1s; }
+.userCard:nth-child(3) { animation-delay: 0.15s; }
+.userCard:nth-child(4) { animation-delay: 0.2s; }
+.userCard:nth-child(5) { animation-delay: 0.25s; }
+
+/* Estilos específicos para filtros en mobile */
+.filtersCard .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  padding: 1rem;
+  text-align: center;
+}
+
+.filtersCard .card-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.filtersCard .card-body {
+  padding: 1rem;
+}
+
+.filtersCard .card-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  padding: 1rem;
+  text-align: center;
+}
+
+.filtersCard .card-footer .btn {
+  width: 100%;
+  height: 48px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Header de tabla adaptado */
+.tableCard .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  padding: 1rem;
+  text-align: center;
+}
+
+.tableCard .card-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Breakpoint específico para móviles muy pequeños */
+@media (max-width: 375px) {
+  .container {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  
+  .userCard {
+    padding: 0.75rem;
+  }
+  
+  .userCardActions .btn {
+    padding: 0.375rem;
+    font-size: 0.8rem;
+    max-width: 70px;
+  }
+  
+  .filtersCard .card-body,
+  .filtersCard .card-footer {
+    padding: 0.75rem;
+  }
+}
+
+/* Estados de carga para mobile */
+.userCard.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.userCard.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #0d6efd;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Pull to refresh hint */
+.pullToRefresh {
+  text-align: center;
+  padding: 1rem;
+  color: #6c757d;
+  font-size: 0.875rem;
+  background: linear-gradient(to bottom, #f8f9fa, white);
+}
+
+/* Swipe actions hint */
+.swipeHint {
+  font-size: 0.75rem;
+  color: #6c757d;
+  text-align: center;
+  padding: 0.5rem;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}

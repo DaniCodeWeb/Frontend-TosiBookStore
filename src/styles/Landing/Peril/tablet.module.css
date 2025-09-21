@@ -1,0 +1,550 @@
+/* File: src/styles/Perfil/tablet.module.css */
+
+/* Contenedor principal */
+.contenedorPrincipal {
+  min-height: 100vh;
+  background-color: #f9fafb;
+  padding: 1.5rem 0;
+}
+
+.contenedorMaximo {
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Header del perfil */
+.headerPerfil {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.fondoGradiente {
+  background: linear-gradient(to right, #3b82f6, #8b5cf6);
+  height: 6rem;
+}
+
+.contenidoHeader {
+  position: relative;
+  padding: 0 1rem 1rem;
+}
+
+.flexHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -3rem;
+}
+
+/* Avatar */
+.contenedorAvatar {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.avatar {
+  width: 6rem;
+  height: 6rem;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid white;
+}
+
+.iconoUsuario {
+  height: 3.5rem;
+  width: 3.5rem;
+  color: #9ca3af;
+}
+
+.botonCamara {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #3b82f6;
+  color: white;
+  border-radius: 50%;
+  padding: 0.375rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.botonCamara:hover {
+  background: #2563eb;
+}
+
+.iconoCamara {
+  height: 0.875rem;
+  width: 0.875rem;
+}
+
+/* Información del usuario */
+.infoUsuario {
+  text-align: center;
+  flex-grow: 1;
+}
+
+.nombreUsuario {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.emailUsuario {
+  color: #6b7280;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.badgesUsuario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.badgeMiembro,
+.badgeLibros {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.badgeMiembro {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badgeLibros {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Botones de acción */
+.botonesAccion {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.botonPrimario,
+.botonSecundario {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.botonPrimario {
+  background: #2563eb;
+  color: white;
+}
+
+.botonPrimario:hover {
+  background: #1d4ed8;
+}
+
+.botonSecundario {
+  border: 1px solid #d1d5db;
+  background: white;
+  color: #374151;
+}
+
+.botonSecundario:hover {
+  background: #f9fafb;
+}
+
+/* Grid de contenido */
+.gridContenido {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Columnas */
+.columnaIzquierda,
+.columnaDerecha {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Cards base */
+.cardInformacion,
+.cardEstadisticas,
+.cardBiblioteca,
+.cardRecomendaciones {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+}
+
+/* Títulos de cards */
+.tituloCard,
+.tituloCardGrande {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.iconoTitulo,
+.iconoTituloGrande {
+  height: 1.25rem;
+  width: 1.25rem;
+  margin-right: 0.5rem;
+  color: #3b82f6;
+}
+
+/* Información personal */
+.listaInformacion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.itemInformacion {
+  display: flex;
+  align-items: center;
+}
+
+.iconoItem {
+  height: 1rem;
+  width: 1rem;
+  color: #9ca3af;
+  margin-right: 0.75rem;
+}
+
+.textoItem {
+  color: #374151;
+  font-size: 0.875rem;
+}
+
+/* Estadísticas de lectura */
+.gridEstadisticas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.estadisticaAzul,
+.estadisticaVerde,
+.estadisticaMorada {
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+.estadisticaAzul {
+  background: linear-gradient(to right, #dbeafe, #bfdbfe);
+}
+
+.estadisticaVerde {
+  background: linear-gradient(to right, #dcfce7, #bbf7d0);
+}
+
+.estadisticaMorada {
+  background: linear-gradient(to right, #f3e8ff, #e9d5ff);
+  grid-column: span 2;
+}
+
+.numeroEstadistica {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.estadisticaAzul .numeroEstadistica {
+  color: #2563eb;
+}
+
+.estadisticaVerde .numeroEstadistica {
+  color: #16a34a;
+}
+
+.estadisticaMorada .numeroEstadistica {
+  color: #9333ea;
+  font-size: 1rem;
+}
+
+.textoEstadistica {
+  font-size: 0.75rem;
+}
+
+.estadisticaAzul .textoEstadistica {
+  color: #1e40af;
+}
+
+.estadisticaVerde .textoEstadistica {
+  color: #15803d;
+}
+
+.estadisticaMorada .textoEstadistica {
+  color: #7c3aed;
+}
+
+/* Progreso meta de lectura */
+.progresoMeta {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.encabezadoProgreso {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.barraProgreso {
+  width: 100%;
+  background: #e5e7eb;
+  border-radius: 9999px;
+  height: 0.375rem;
+}
+
+.progresoLleno {
+  background: linear-gradient(to right, #34d399, #10b981);
+  height: 0.375rem;
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+/* Encabezados de cards con enlaces */
+.encabezadoCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.enlaceVerTodos,
+.enlaceExplorar {
+  color: #2563eb;
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.enlaceVerTodos:hover,
+.enlaceExplorar:hover {
+  color: #1d4ed8;
+}
+
+.enlaceExplorar {
+  color: #9333ea;
+}
+
+.enlaceExplorar:hover {
+  color: #7c3aed;
+}
+
+/* Grid de libros */
+.gridLibros {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.cardLibro {
+  background: #f9fafb;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  transition: box-shadow 0.3s;
+}
+
+.cardLibro:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.contenidoLibro {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.portadaLibro {
+  width: 3rem;
+  height: 4rem;
+  object-fit: cover;
+  border-radius: 0.25rem;
+}
+
+.infoLibro {
+  flex: 1;
+  min-width: 0;
+}
+
+.tituloLibro {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 0.25rem;
+}
+
+.autorLibro {
+  font-size: 0.625rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+/* Rating de libros */
+.ratingLibro {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.estrellas {
+  display: flex;
+  color: #fbbf24;
+}
+
+.estrella {
+  height: 0.625rem;
+  width: 0.625rem;
+}
+
+.estrellaLlena {
+  fill: currentColor;
+}
+
+.estrellaVacia {
+  color: #d1d5db;
+}
+
+.numeroRating {
+  font-size: 0.625rem;
+  color: #6b7280;
+  margin-left: 0.25rem;
+}
+
+/* Progreso de libros */
+.progresoLibro {
+  margin-bottom: 0.5rem;
+}
+
+.encabezadoProgresoLibro {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.625rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.barraProgresoLibro {
+  width: 100%;
+  background: #e5e7eb;
+  border-radius: 9999px;
+  height: 0.25rem;
+}
+
+.progresoLibroLleno {
+  background: #3b82f6;
+  height: 0.25rem;
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+/* Grid de recomendaciones */
+.gridRecomendaciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.cardRecomendacion {
+  cursor: pointer;
+}
+
+.enlaceRecomendacion {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.contenedorPortada {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.portadaRecomendacion {
+  width: 100%;
+  height: 6rem;
+  object-fit: cover;
+  transition: transform 0.2s;
+}
+
+.cardRecomendacion:hover .portadaRecomendacion {
+  transform: scale(1.05);
+}
+
+.overlayPortada {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.2s;
+}
+
+.cardRecomendacion:hover .overlayPortada {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.tituloRecomendacion {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s;
+  margin-bottom: 0.25rem;
+}
+
+.cardRecomendacion:hover .tituloRecomendacion {
+  color: #2563eb;
+}
+
+.autorRecomendacion {
+  font-size: 0.625rem;
+  color: #6b7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.precioRecomendacion {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin-top: 0.25rem;
+}
+
+/* Placeholder de carga */
+.textoPlaceholder {
+  color: #6b7280;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.875rem;
+}

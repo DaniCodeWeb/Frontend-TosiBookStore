@@ -1,0 +1,34 @@
+---
+// src/components/admin/dashboard/Sidebar.astro
+import { sidebarMenuItems, sidebarLabels } from '../../../data/admin/sidebarData';
+import SidebarReact from './Sidebar'; // Componente React renombrado
+
+interface Props {
+  isVisible?: boolean;
+  onClose?: () => void;
+  currentPath?: string;
+  mainPage?: string;
+  page?: string;
+}
+
+const { 
+  isVisible = false,
+  onClose,
+  currentPath = Astro.url.pathname,
+  mainPage = "dashboard",
+  page = "index" 
+} = Astro.props;
+---
+
+<SidebarReact 
+  client:load 
+  isVisible={isVisible}
+  onClose={onClose}
+  currentPath={currentPath}
+  mainPage={mainPage}
+  page={page}
+/>
+
+<script>
+  import '../../../scripts/admin/sidebar.ts';
+</script>

@@ -1,0 +1,30 @@
+---
+// src/components/admin/dashboard/Topbar.astro
+import { notifications, userData } from '../../../data/admin/topbarData';
+import TopbarReact from './Topbar'; // Componente React renombrado
+
+interface Props {
+  currentNotifications?: typeof notifications;
+  currentUser?: typeof userData;
+  onSidebarToggle?: () => void;
+}
+
+const { 
+  currentNotifications = notifications,
+  currentUser = userData,
+  onSidebarToggle 
+} = Astro.props;
+---
+
+<TopbarReact 
+  client:load 
+  currentNotifications={currentNotifications}
+  currentUser={currentUser}
+
+/>
+
+<script>
+  // Inicializar responsividad lo antes posible
+  import '../../../scripts/admin/responsiveInit.ts';
+  import '../../../scripts/admin/topbar.ts';
+</script>

@@ -1,0 +1,544 @@
+/* src/styles/admin/dashboard/Topbar/desktop.module.css */
+
+@import './tablet.module.css';
+
+.containerFluid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.brandLink {
+  font-size: 20px;
+}
+
+.navLink,
+.notificationsBell,
+.fullscreenToggle {
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+}
+
+.userMenuToggle {
+  gap: 10px;
+  padding: 8px 16px;
+}
+
+.userImage {
+  width: 36px;
+  height: 36px;
+}
+
+.userName {
+  font-size: 16px;
+  max-width: none;
+}
+
+.userDropdown {
+  width: 300px;
+}
+
+.notificationsMenu {
+  width: 340px;
+}
+
+.toast {
+  max-width: 320px;
+}
+
+.toastContainer {
+  right: 32px;
+  bottom: 24px;
+}
+
+/* ================================================
+   ESTILOS PARA EL MENÚ DE NAVEGACIÓN - DESKTOP
+   =============================================== */
+
+/* Dropdown del menú de navegación para desktop */
+.navMenuDropdown {
+  display: none;
+}
+
+.navSubmenuLink::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #007bff, rgba(0, 123, 255, 0.1));
+  transition: width 0.3s ease;
+}
+
+.navSubmenuLink:hover::before {
+  width: 3px;
+}
+
+.navSubmenuLink:hover {
+  background: rgba(0, 123, 255, 0.1);
+  color: #007bff;
+  padding-left: 44px;
+}
+
+.navSubmenuLink.active {
+  background: linear-gradient(135deg, rgba(0, 123, 255, 0.2), rgba(0, 123, 255, 0.1));
+  color: #007bff;
+  font-weight: 600;
+  border-left: 3px solid #007bff;
+}
+
+.navSubmenuIcon {
+  width: 16px;
+  height: 16px;
+  margin-right: 10px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.navSubmenuLink:hover .navSubmenuIcon {
+  transform: scale(1.1);
+}
+
+.navSubmenuText {
+  flex: 1;
+  text-align: left;
+}
+
+/* Divisor del menú */
+.navMenuDivider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #dee2e6, transparent);
+  margin: 12px 20px;
+}
+
+/* Header de sección */
+.navMenuHeaderText {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 8px 20px 4px;
+}
+
+/* Items de etiquetas */
+.navLabelItem {
+  margin: 0 16px 6px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.navLabelItem:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.labelLink {
+  background: linear-gradient(135deg, rgba(108, 117, 125, 0.1), rgba(108, 117, 125, 0.05));
+  border-left: 4px solid #6c757d;
+}
+
+.labelLink:hover {
+  background: linear-gradient(135deg, rgba(108, 117, 125, 0.2), rgba(108, 117, 125, 0.1));
+  border-left-color: #495057;
+}
+
+/* Footer del menú de navegación */
+.navMenuFooter {
+  padding: 16px 24px;
+  background: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  border-radius: 0 0 16px 16px;
+  text-align: center;
+}
+
+.navMenuFooterText {
+  color: #6c757d;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Estados de focus mejorados */
+.navMenuButton:focus,
+.navMenuLink:focus,
+.navSubmenuLink:focus {
+  outline: 2px solid #ffc107;
+  outline-offset: 2px;
+}
+
+/* Scrollbar personalizada para el menú */
+.navMenuBody::-webkit-scrollbar {
+  width: 6px;
+}
+
+.navMenuBody::-webkit-scrollbar-track {
+  background: #f1f3f4;
+  border-radius: 3px;
+}
+
+.navMenuBody::-webkit-scrollbar-thumb {
+  background: #c1c9d2;
+  border-radius: 3px;
+}
+
+.navMenuBody::-webkit-scrollbar-thumb:hover {
+  background: #a8b4c0;
+}
+
+/* Animación de entrada para items del menú */
+.navMenuItem {
+  animation: slideInRight 0.2s ease forwards;
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.navMenuItem:nth-child(1) { animation-delay: 0.05s; }
+.navMenuItem:nth-child(2) { animation-delay: 0.1s; }
+.navMenuItem:nth-child(3) { animation-delay: 0.15s; }
+.navMenuItem:nth-child(4) { animation-delay: 0.2s; }
+.navMenuItem:nth-child(5) { animation-delay: 0.25s; }
+.navMenuItem:nth-child(6) { animation-delay: 0.3s; }
+.navMenuItem:nth-child(7) { animation-delay: 0.35s; }
+.navMenuItem:nth-child(8) { animation-delay: 0.4s; }
+
+@keyframes slideInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Indicador visual de que hay submenús */
+.navMenuLink[aria-expanded="true"] .navMenuArrow {
+  background: rgba(255, 193, 7, 0.2);
+  border-radius: 50%;
+  padding: 2px;
+}
+
+/* Efecto de pulso para items activos */
+.navMenuLink.active::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  background: #ffc107;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(-50%) scale(1.2);
+  }
+}
+
+/* Mejoras de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .navMenuPanel,
+  .navMenuItem,
+  .navMenuLink,
+  .navSubmenuLink,
+  .navMenuButton {
+    transition: none;
+    animation: none;
+  }
+  
+  .navMenuLink.active::after {
+    animation: none;
+  }
+}
+
+/* Modo oscuro para desktop */
+@media (prefers-color-scheme: dark) {
+  .navMenuPanel {
+    background: #2d3748;
+    color: #e2e8f0;
+  }
+  
+  .navMenuHeader,
+  .navMenuFooter {
+    background: linear-gradient(135deg, #4a5568, #2d3748);
+    color: #e2e8f0;
+  }
+  
+  .navMenuTitle {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .navMenuItem {
+    background: rgba(0,0,0,0.3);
+  }
+  
+  .navMenuLink {
+    color: #e2e8f0;
+  }
+  
+  .navMenuLink:hover {
+    background: rgba(255, 193, 7, 0.2);
+  }
+  
+  .navSubmenu {
+    background: linear-gradient(135deg, #4a5568, #2d3748);
+  }
+  
+  .navSubmenuLink {
+    color: #cbd5e0;
+  }
+  
+  .navSubmenuLink:hover {
+    color: #90cdf4;
+  }
+  
+  .navMenuFooterText {
+    color: #a0aec0;
+  }
+}
+
+/* Responsive ajustes para desktop grande */
+@media (min-width: 1400px) {
+  .navMenuPanel {
+    width: 450px;
+  }
+  
+  .navMenuLink {
+    font-size: 15px;
+    padding: 14px 18px;
+  }
+  
+  .navMenuIcon {
+    width: 22px;
+    height: 22px;
+    margin-right: 14px;
+  }
+  
+  .navSubmenuLink {
+    font-size: 14px;
+    padding: 12px 14px 12px 44px;
+  }
+}
+
+.navMenuButton {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.navMenuButton:hover {
+  background: rgba(255,255,255,0.25);
+  border-color: rgba(255,255,255,0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.navMenuButton:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* Panel del menú de navegación para desktop */
+.navMenuPanel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 400px;
+  max-width: calc(100vw - 48px);
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+  z-index: 1000;
+  transform: translateY(-15px) scale(0.95);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  max-height: 600px;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.navMenuPanel.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Header del menú de navegación */
+.navMenuHeader {
+  padding: 20px 24px 16px;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-bottom: 1px solid #dee2e6;
+  border-radius: 16px 16px 0 0;
+}
+
+.navMenuTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  background: linear-gradient(135deg, #ffc107, #e0a800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+}
+
+/* Body del menú de navegación */
+.navMenuBody {
+  padding: 16px 0;
+  max-height: 450px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Lista del menú de navegación */
+.navMenuList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Items del menú */
+.navMenuItem {
+  margin: 0 16px 6px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.navMenuItem:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.navMenuItem.menuOpen {
+  background: rgba(0, 123, 255, 0.05);
+  border: 1px solid rgba(0, 123, 255, 0.1);
+}
+
+.navMenuLink {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  color: #1a1a1a;
+  text-decoration: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+.navMenuLink::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #ffc107, rgba(255, 193, 7, 0.1));
+  transition: width 0.3s ease;
+}
+
+.navMenuLink:hover::before {
+  width: 4px;
+}
+
+.navMenuLink:hover {
+  background: rgba(255, 193, 7, 0.1);
+  color: #1a1a1a;
+  padding-left: 20px;
+}
+
+.navMenuLink.active {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(224, 168, 0, 0.1));
+  color: #1a1a1a;
+  font-weight: 600;
+  border-left: 4px solid #ffc107;
+}
+
+.navMenuIcon {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.navMenuLink:hover .navMenuIcon {
+  transform: scale(1.1);
+}
+
+.navMenuText {
+  flex: 1;
+  text-align: left;
+  font-size: 14px;
+}
+
+.navMenuArrow {
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  color: #6c757d;
+}
+
+.navMenuArrow.rotated {
+  transform: rotate(90deg);
+  color: #ffc107;
+}
+
+/* Submenú */
+.navSubmenu {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0 0;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.navSubmenuItem {
+  margin: 0 12px 3px;
+}
+
+.navSubmenuLink {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px 10px 40px;
+  color: #495057;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  position: relative;
+}

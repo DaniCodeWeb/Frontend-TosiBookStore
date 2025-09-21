@@ -1,0 +1,73 @@
+---
+// Preventas.astro
+import PreventasComponent from './Preventas.tsx';
+// import ModalReservas from "../ModalReservas.astro";
+
+interface PreventasProps {
+  className?: string;
+}
+
+const { className = '' } = Astro.props as PreventasProps;
+
+// Datos de los libros en preventa
+const preorderBooks = [
+  {
+    id: 1,
+    title: "Escuela de la naturaleza",
+    author: "Lexus",
+    cover: "/src/assets/img/landing/NATURALEZA.jpg",
+    releaseDate: "15 de junio, 2025",
+    price: "180 bs",
+    discount: "153 bs"
+  },
+  {
+    id: 2,
+    title: "Historia de la vida",
+    author: "Lexus",
+    cover: "/src/assets/img/landing/historiavida.jpg",
+    releaseDate: "30 de junio, 2025",
+    price: "180 bs",
+    discount: "153 bs"
+  },
+  {
+    id: 3,
+    title: "Historia para chicos",
+    author: "Lexus",
+    cover: "/src/assets/img/landing/infat.png",
+    releaseDate: "10 de julio, 2025",
+    price: "200 bs",
+    discount: "170 bs"
+  }
+];
+
+const featuredBook = {
+  id: 4,
+  title: "Blackout",
+  author: "Elena Fuentes",
+  cover: "/src/assets/img/BLACK.png",
+  releaseDate: "5 de agosto, 2025",
+  price: "200 bs",
+  discount: "160 bs",
+  description: "La esperada conclusión de la trilogía \"Los Guardianes del Tiempo\" de la aclamada autora Elena Fuentes. Una aventura épica que ha cautivado a millones de lectores en todo el mundo.",
+  discountPercentage: "20%"
+};
+---
+
+<PreventasComponent 
+  preorderBooks={preorderBooks}
+  featuredBook={featuredBook}
+  className={className}
+  client:load
+/>
+
+<!-- 
+<ModalReservas />
+-->
+
+<script>
+  import { PreventasInitializer } from '@/scripts/Landing/Preventas/preventas-init';
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    PreventasInitializer();
+  });
+</script>

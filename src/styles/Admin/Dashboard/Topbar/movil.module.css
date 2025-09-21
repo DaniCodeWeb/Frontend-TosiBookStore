@@ -1,0 +1,1445 @@
+/* src/styles/admin/dashboard/Topbar/movil.module.css */
+
+/* Header principal */
+.appHeader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(135deg, #ffc107, #e0a800);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.containerFluid {
+  width: 100%;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* Navegación izquierda */
+.startNavbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #212529;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-size: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.navLink:hover {
+  background: rgba(0,0,0,0.1);
+  color: #000;
+}
+
+.navLink:active {
+  transform: scale(0.95);
+}
+
+/* Botón de toggle del sidebar - MEJORADO */
+.sidebarToggle {
+  font-size: 24px;
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 10px;
+  position: relative;
+  z-index: 1040;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.sidebarToggle:hover {
+  background: rgba(255,255,255,0.3);
+  border-color: rgba(255,255,255,0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.sidebarToggle:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* Estado activo del sidebar toggle - MEJORADO */
+.sidebarToggle.active {
+  background: rgba(33, 37, 41, 0.9);
+  color: #fff;
+  border-color: rgba(33, 37, 41, 1);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2), inset 0 2px 4px rgba(255,255,255,0.1);
+  transform: scale(1.05);
+}
+
+.sidebarToggle.active:hover {
+  background: rgba(33, 37, 41, 1);
+  transform: scale(1.05) translateY(-1px);
+}
+
+/* Animación del icono hamburguesa - MEJORADA */
+.sidebarToggle i {
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  font-weight: 600;
+}
+
+.sidebarToggle.active i {
+  transform: rotate(90deg) scale(1.1);
+  color: #fff;
+}
+
+/* Efecto de pulso cuando está activo - MEJORADO */
+.sidebarToggle.active::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  transform: translate(-50%, -50%) scale(0.8);
+  animation: pulseActive 2s infinite;
+  z-index: -1;
+}
+
+@keyframes pulseActive {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Efecto visual adicional para feedback */
+.sidebarToggle::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.sidebarToggle:hover::after {
+  opacity: 1;
+}
+
+/* Estilos del logo/brand para desktop (no se usa en móvil pero por compatibilidad) */
+.brandLink {
+display: none;
+}
+
+.brandLink:hover {
+  background: rgba(0,0,0,0.1);
+  transform: translateY(-1px);
+}
+
+.brandImage {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: contain;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.brandLink:hover .brandImage {
+  transform: scale(1.05);
+}
+
+.brandText {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(45deg, #212529, #495057);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Navegación derecha */
+.endNavbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Notificaciones - DISEÑO MEJORADO */
+.notificationsDropdown {
+  position: relative;
+}
+
+.notificationsBell {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #212529;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  font-size: 20px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.notificationsBell:hover {
+  background: rgba(255,255,255,0.25);
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.notificationsBell:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.notificationsBadge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  color: white;
+  border-radius: 12px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 18px;
+  text-align: center;
+  line-height: 1.2;
+  border: 2px solid #ffc107;
+  box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+  animation: badgePulse 2s infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Menú de notificaciones - CENTRADO */
+.notificationsMenu {
+  position: fixed; /* Cambiado de absolute a fixed para centrado en pantalla */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95); /* Ajuste para centrado */
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+  border: none;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  max-height: 450px;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.notificationsMenu.show {
+  transform: translate(-50%, -50%) scale(1); /* Ajuste para centrado */
+  opacity: 1;
+  visibility: visible;
+}
+
+.notificationsHeader {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f1f3f4;
+  font-weight: 700;
+  font-size: 15px;
+  color: #1a1a1a;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-radius: 16px 16px 0 0;
+  text-align: center;
+}
+
+.notificationsDivider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e9ecef, transparent);
+  margin: 0;
+}
+
+.notificationItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  text-decoration: none;
+  color: #495057;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(0,0,0,0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.notificationItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #007bff, rgba(0,123,255,0.1));
+  transition: width 0.3s ease;
+}
+
+.notificationItem:hover {
+  background: #f8f9fa;
+  transform: translateX(4px);
+}
+
+.notificationItem:hover::before {
+  width: 4px;
+}
+
+.notificationIcon {
+  font-size: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.05);
+}
+
+.notificationIcon.success { 
+  color: #28a745; 
+  background: rgba(40, 167, 69, 0.1);
+}
+.notificationIcon.info { 
+  color: #17a2b8; 
+  background: rgba(23, 162, 184, 0.1);
+}
+.notificationIcon.primary { 
+  color: #007bff; 
+  background: rgba(0, 123, 255, 0.1);
+}
+
+.notificationContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.notificationMessage {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 4px 0;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+.notificationTime {
+  font-size: 12px;
+  color: #6c757d;
+  font-weight: 400;
+}
+
+.notificationsFooter {
+  padding: 16px 20px;
+  border-top: 1px solid #f1f3f4;
+  background: #f8f9fa;
+  border-radius: 0 0 16px 16px;
+  text-align: center;
+}
+
+.notificationsFooterLink {
+  color: #007bff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.notificationsFooterLink:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* Menú de usuario - DISEÑO MEJORADO */
+.userMenu {
+  position: relative;
+}
+
+.userMenuToggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 25px;
+  color: #212529;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  max-width: 140px;
+  border: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.userMenuToggle:hover {
+  background: rgba(255,255,255,0.25);
+  color: #000;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.userImage {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
+}
+
+.userMenuToggle:hover .userImage {
+  transform: scale(1.05);
+}
+
+.userName {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: none; /* Oculto en móvil por defecto */
+}
+
+/* Dropdown del usuario - MEJORADO */
+.userDropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 280px;
+  max-width: calc(100vw - 32px);
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+  z-index: 1000;
+  transform: translateY(-15px) scale(0.95);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.userDropdown.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+}
+
+.userHeader {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+  padding: 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.userHeader::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+}
+
+.userHeaderImage {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 4px solid rgba(255,255,255,0.3);
+  margin-bottom: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.userHeaderName {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+  position: relative;
+  z-index: 1;
+}
+
+.userHeaderRole {
+  font-size: 13px;
+  opacity: 0.9;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.userBody {
+  padding: 16px 0;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+}
+
+.userStats {
+  display: flex;
+  text-align: center;
+}
+
+.userStat {
+  flex: 1;
+  padding: 12px 8px;
+  transition: transform 0.2s ease;
+}
+
+.userStat:hover {
+  transform: translateY(-2px);
+}
+
+.userStatNumber {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0;
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.userStatLabel {
+  font-size: 12px;
+  color: #6c757d;
+  margin: 4px 0 0 0;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.userFooter {
+  padding: 16px 20px;
+  background: #fff;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.userBtn {
+  flex: 1;
+  padding: 10px 16px;
+  border: 2px solid;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.userBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.userBtn:hover::before {
+  left: 100%;
+}
+
+.userBtnPrimary {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  border-color: #007bff;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.userBtnPrimary:hover {
+  background: linear-gradient(135deg, #0056b3, #004085);
+  border-color: #0056b3;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 123, 255, 0.4);
+}
+
+.userBtnDanger {
+  background: transparent;
+  border-color: #dc3545;
+  color: #dc3545;
+}
+
+.userBtnDanger:hover {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(220, 53, 69, 0.3);
+}
+
+.userBtnIcon {
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+
+.userBtn:hover .userBtnIcon {
+  transform: scale(1.1);
+}
+
+/* Overlay para cerrar dropdowns - MEJORADO */
+.dropdownOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.dropdownOverlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Toast notifications - DISEÑO MEJORADO */
+.toastContainer {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  left: 20px;
+  z-index: 1100;
+  pointer-events: none;
+}
+
+.toast {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transform: translateX(100%) scale(0.9);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  pointer-events: all;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.toast.show {
+  transform: translateX(0) scale(1);
+}
+
+.toastHeader {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.toastHeader::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: slideShine 2s infinite;
+}
+
+@keyframes slideShine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.toastHeader.success { 
+  background: linear-gradient(135deg, #28a745, #20c997); 
+}
+.toastHeader.info { 
+  background: linear-gradient(135deg, #17a2b8, #20c997); 
+}
+.toastHeader.primary { 
+  background: linear-gradient(135deg, #007bff, #6610f2); 
+}
+
+.toastClose {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.9);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.toastClose:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.1);
+}
+
+.toastBody {
+  padding: 16px;
+  font-size: 14px;
+  color: #1a1a1a;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* Mejoras de feedback táctil */
+.sidebarToggle:focus,
+.notificationsBell:focus,
+.userMenuToggle:focus {
+  outline: 3px solid rgba(255,255,255,0.6);
+  outline-offset: 2px;
+}
+
+/* Animación adicional para indicar que el sidebar está disponible */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+  60% { transform: translateY(-2px); }
+}
+
+.sidebarToggle:not(.active):hover i {
+  animation: bounce 0.8s ease;
+}
+
+/* Media queries específicas - MEJORADAS */
+@media (min-width: 375px) {
+  .userName {
+    display: block;
+    max-width: 70px;
+  }
+  
+  .containerFluid {
+    padding: 0 20px;
+  }
+  
+  .endNavbar {
+    gap: 8px;
+  }
+}
+
+@media (min-width: 414px) {
+  .userName {
+    max-width: 90px;
+  }
+  
+  .notificationsMenu {
+    width: 340px;
+  }
+  
+  .userDropdown {
+    width: 300px;
+  }
+}
+
+/* Estados de focus mejorados */
+.navLink:focus,
+.notificationsBell:focus,
+.userMenuToggle:focus {
+  outline: 2px solid rgba(255,255,255,0.8);
+  outline-offset: 2px;
+}
+
+/* Mejoras de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .notificationsMenu,
+  .userDropdown,
+  .toast,
+  .sidebarToggle,
+  .sidebarToggle i,
+  .userBtn,
+  .notificationItem {
+    transition: none;
+    animation: none;
+  }
+  
+  .sidebarToggle.active::before,
+  .toastHeader::before,
+  .userHeader::before {
+    animation: none;
+  }
+  
+  .badgePulse {
+    animation: none;
+  }
+}
+
+/* Asegurar que el botón sea claramente clickeable */
+.sidebarToggle {
+  -webkit-tap-highlight-color: rgba(255,255,255,0.3);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Indicador visual adicional cuando el sidebar está activo */
+.sidebarToggle.active {
+  position: relative;
+}
+
+.sidebarToggle.active::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid rgba(33, 37, 41, 0.9);
+  z-index: 1041;
+}
+
+/* Modo oscuro */
+@media (prefers-color-scheme: dark) {
+  .appHeader {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+  }
+  
+  .notificationsMenu,
+  .userDropdown,
+  .toast {
+    background: #2d3748;
+    color: #e2e8f0;
+  }
+  
+  .notificationsHeader,
+  .userBody {
+    background: linear-gradient(135deg, #4a5568, #2d3748);
+    color: #e2e8f0;
+  }
+  
+  .userHeader {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    color: #1a202c;
+  }
+  
+  .notificationItem:hover {
+    background: #4a5568;
+  }
+}
+
+/* Clases de utilidad para debugging */
+.debug {
+  border: 2px solid red !important;
+  background: rgba(255,0,0,0.1) !important;
+}
+
+.debug-show {
+  transform: translateX(0) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+/* ================================================
+   ESTILOS PARA EL MENÚ DE NAVEGACIÓN - MÓVIL
+   =============================================== */
+
+/* Botón de toggle del menú de navegación */
+.navMenuToggle {
+  font-size: 20px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.navMenuToggle:hover {
+  background: rgba(255,255,255,0.25);
+  border-color: rgba(255,255,255,0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.navMenuToggle:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.navMenuToggle.active {
+  background: rgba(0, 123, 255, 0.9);
+  color: #fff;
+  border-color: #007bff;
+  box-shadow: 0 4px 16px rgba(0, 123, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.navMenuToggle.active:hover {
+  background: #007bff;
+  transform: scale(1.05) translateY(-1px);
+}
+
+/* Panel del menú de navegación para móvil */
+.mobileNavMenu {
+  position: fixed;
+  top: 60px; /* Altura del topbar */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 1040;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-100%);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobileNavMenu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mobileNavMenuContent {
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  border-radius: 20px 20px 0 0;
+  min-height: calc(100vh - 60px);
+  margin-top: 20px;
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+.mobileNavMenuContent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ffc107, #e0a800, #ffc107);
+  background-size: 200% 100%;
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Header del menú móvil */
+.mobileNavMenuHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 24px 16px;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-bottom: 1px solid #dee2e6;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.mobileNavMenuTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  background: linear-gradient(135deg, #ffc107, #e0a800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mobileNavMenuClose {
+  width: 40px;
+  height: 40px;
+  background: rgba(220, 53, 69, 0.1);
+  border: 2px solid rgba(220, 53, 69, 0.2);
+  border-radius: 12px;
+  color: #dc3545;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.mobileNavMenuClose:hover {
+  background: rgba(220, 53, 69, 0.2);
+  border-color: #dc3545;
+  transform: scale(1.05);
+}
+
+.mobileNavMenuClose:active {
+  transform: scale(0.95);
+}
+
+/* Body del menú móvil */
+.mobileNavMenuBody {
+  padding: 16px 0 32px;
+  max-height: none;
+  overflow: visible;
+}
+
+/* Lista del menú móvil */
+.mobileNavMenuList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Items del menú */
+.navMenuItem {
+  margin: 0 16px 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.navMenuItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.navMenuItem.menuOpen {
+  background: rgba(0, 123, 255, 0.05);
+  border: 1px solid rgba(0, 123, 255, 0.1);
+}
+
+.navMenuLink {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 16px 20px;
+  color: #1a1a1a;
+  text-decoration: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+.navMenuLink::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #ffc107, rgba(255, 193, 7, 0.1));
+  transition: width 0.3s ease;
+}
+
+.navMenuLink:hover::before {
+  width: 4px;
+}
+
+.navMenuLink:hover {
+  background: rgba(255, 193, 7, 0.1);
+  color: #1a1a1a;
+  padding-left: 24px;
+}
+
+.navMenuLink.active {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(224, 168, 0, 0.1));
+  color: #1a1a1a;
+  font-weight: 600;
+  border-left: 4px solid #ffc107;
+}
+
+.navMenuIcon {
+  width: 24px;
+  height: 24px;
+  margin-right: 16px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.navMenuLink:hover .navMenuIcon {
+  transform: scale(1.1);
+}
+
+.navMenuText {
+  flex: 1;
+  text-align: left;
+  font-size: 16px;
+}
+
+.navMenuArrow {
+  width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  color: #6c757d;
+}
+
+.navMenuArrow.rotated {
+  transform: rotate(90deg);
+  color: #ffc107;
+}
+
+/* Submenú */
+.navSubmenu {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 0;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.navSubmenuItem {
+  margin: 0 16px 4px;
+}
+
+.navSubmenuLink {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px 12px 48px;
+  color: #495057;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.navSubmenuLink::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #007bff, rgba(0, 123, 255, 0.1));
+  transition: width 0.3s ease;
+}
+
+.navSubmenuLink:hover::before {
+  width: 3px;
+}
+
+.navSubmenuLink:hover {
+  background: rgba(0, 123, 255, 0.1);
+  color: #007bff;
+  padding-left: 52px;
+}
+
+.navSubmenuLink.active {
+  background: linear-gradient(135deg, rgba(0, 123, 255, 0.2), rgba(0, 123, 255, 0.1));
+  color: #007bff;
+  font-weight: 600;
+  border-left: 3px solid #007bff;
+}
+
+.navSubmenuIcon {
+  width: 18px;
+  height: 18px;
+  margin-right: 12px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.navSubmenuLink:hover .navSubmenuIcon {
+  transform: scale(1.1);
+}
+
+.navSubmenuText {
+  flex: 1;
+  text-align: left;
+}
+
+/* Divisor del menú móvil */
+.mobileNavMenuDivider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #dee2e6, transparent);
+  margin: 16px 24px;
+}
+
+/* Header de sección (Etiquetas) */
+.mobileNavMenuHeader {
+  padding: 16px 24px 8px;
+}
+
+.mobileNavMenuHeaderText {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Items de etiquetas */
+.navLabelItem {
+  margin: 0 16px 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.navLabelItem:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.labelLink {
+  background: linear-gradient(135deg, rgba(108, 117, 125, 0.1), rgba(108, 117, 125, 0.05));
+  border-left: 4px solid #6c757d;
+}
+
+.labelLink:hover {
+  background: linear-gradient(135deg, rgba(108, 117, 125, 0.2), rgba(108, 117, 125, 0.1));
+  border-left-color: #495057;
+}
+
+/* Efectos de entrada animados */
+.navMenuItem {
+  animation: slideInUp 0.3s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.navMenuItem:nth-child(1) { animation-delay: 0.1s; }
+.navMenuItem:nth-child(2) { animation-delay: 0.15s; }
+.navMenuItem:nth-child(3) { animation-delay: 0.2s; }
+.navMenuItem:nth-child(4) { animation-delay: 0.25s; }
+.navMenuItem:nth-child(5) { animation-delay: 0.3s; }
+.navMenuItem:nth-child(6) { animation-delay: 0.35s; }
+.navMenuItem:nth-child(7) { animation-delay: 0.4s; }
+.navMenuItem:nth-child(8) { animation-delay: 0.45s; }
+
+@keyframes slideInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estados de focus mejorados */
+.navMenuToggle:focus,
+.mobileNavMenuClose:focus,
+.navMenuLink:focus,
+.navSubmenuLink:focus {
+  outline: 2px solid #ffc107;
+  outline-offset: 2px;
+}
+
+/* Mejoras de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .mobileNavMenu,
+  .mobileNavMenuContent,
+  .navMenuItem,
+  .navMenuLink,
+  .navSubmenuLink,
+  .navMenuToggle {
+    transition: none;
+    animation: none;
+  }
+  
+  .mobileNavMenuContent::before {
+    animation: none;
+  }
+}
+
+/* Asegurar que el menú sea scrolleable en pantallas pequeñas */
+@media (max-height: 600px) {
+  .mobileNavMenuBody {
+    padding-bottom: 80px;
+  }
+}
+
+/* Mejoras para pantallas muy pequeñas */
+@media (max-width: 320px) {
+  .navMenuItem {
+    margin: 0 12px 6px;
+  }
+  
+  .navMenuLink {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+  
+  .navMenuIcon {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+  }
+  
+  .mobileNavMenuTitle {
+    font-size: 18px;
+  }
+  
+  .mobileNavMenuHeader {
+    padding: 20px 16px 12px;
+  }
+}
+
+/* Indicador visual de que hay submenús */
+.navMenuLink[aria-expanded="true"] .navMenuArrow {
+  background: rgba(255, 193, 7, 0.2);
+  border-radius: 50%;
+  padding: 2px;
+}
+
+/* Efecto de pulso para items activos */
+.navMenuLink.active::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: #ffc107;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(-50%) scale(1.2);
+  }
+}
+
+/* Mejora del contraste para el modo oscuro */
+@media (prefers-color-scheme: dark) {
+  .mobileNavMenuContent {
+    background: linear-gradient(135deg, #2d3748, #1a202c);
+    color: #e2e8f0;
+  }
+  
+  .mobileNavMenuTitle {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .navMenuItem {
+    background: rgba(0,0,0,0.3);
+  }
+  
+  .navMenuLink {
+    color: #e2e8f0;
+  }
+  
+  .navMenuLink:hover {
+    background: rgba(255, 193, 7, 0.2);
+  }
+  
+  .navSubmenu {
+    background: linear-gradient(135deg, #4a5568, #2d3748);
+  }
+  
+  .navSubmenuLink {
+    color: #cbd5e0;
+  }
+  
+  .navSubmenuLink:hover {
+    color: #90cdf4;
+  }
+}

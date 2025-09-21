@@ -1,0 +1,15 @@
+---
+import BookCarousel from '../BookCarousel/BookCarousel.astro';
+import HeroSectionResponsive from './HeroSection';
+---
+
+<HeroSectionResponsive client:load>
+  
+  <BookCarousel />
+</HeroSectionResponsive>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Inicialización adicional si es necesaria
+  });
+</script>

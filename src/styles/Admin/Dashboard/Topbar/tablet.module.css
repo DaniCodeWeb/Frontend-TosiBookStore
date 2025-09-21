@@ -1,0 +1,47 @@
+@import './movil.module.css';
+
+.brandLink {
+  display: block;
+  font-size: 18px;
+}
+
+.userName {
+  display: block;
+  max-width: 100px;
+  font-size: 14px;
+}
+
+.fullscreenToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: #212529;
+  font-size: 18px;
+  transition: all 0.2s ease;
+}
+
+.fullscreenToggle:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: #000;
+}
+
+.userMenuToggle {
+  max-width: none;
+  padding: 6px 12px;
+}
+
+.notificationsMenu {
+  width: 320px;
+}
+
+.userDropdown {
+  width: 280px;
+}
+
+.toastContainer {
+  left: auto;
+  right: 24px;
+}

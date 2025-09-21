@@ -1,0 +1,25 @@
+---
+import ReturnsComponent from './ReturnsComponent';
+
+// Información de devoluciones
+const returnsInfo = {
+  title: "Política de Devoluciones",
+  description: "Queremos que estés completamente satisfecho con tu compra. Conoce nuestra política de devoluciones y cambios.",
+  returnPeriod: 30,
+  conditions: [
+    "El producto debe estar en perfectas condiciones y sin uso",
+    "Debe conservar todas las etiquetas y embalaje original",
+    "Es necesario presentar el comprobante de compra",
+    "Los productos personalizados no admiten devolución"
+  ],
+  returnMethods: [
+    { method: "En tienda", timeframe: "Inmediato", cost: "Gratis" },
+    { method: "Por mensajería", timeframe: "7-10 días", cost: "$200" }
+  ]
+};
+---
+
+<ReturnsComponent 
+  client:load 
+  returnsInfo={returnsInfo}
+/>

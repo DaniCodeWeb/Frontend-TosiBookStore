@@ -1,0 +1,355 @@
+/* SOLUCIÓN DEFINITIVA PARA SIDEBAR MÓVIL CON CSS MODULES */
+/* Archivo: src/styles/admin/dashboard/Sidebar/movil.module.css */
+
+/* 1. RESET COMPLETO - Eliminar estilos inline conflictivos */
+.appSidebar {
+  /* Remover !important innecesarios y conflictos */
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  max-width: 280px;
+  height: calc(100vh - 60px);
+  
+  /* Fondo normal - NO rojo */
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+  
+  /* Z-index correcto */
+  z-index: 1040;
+  
+  /* Estado inicial - OCULTO */
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  
+  /* Otros estilos */
+  border-right: 1px solid #dee2e6;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* 2. ESTADO VISIBLE - SIN !important para evitar conflictos */
+.appSidebar.show {
+  transform: translateX(0);
+  box-shadow: 6px 0 30px rgba(0,0,0,0.15);
+}
+
+/* 3. FORZAR VISIBILIDAD SI NECESARIO - Solo para debugging */
+.appSidebar.forceVisible {
+  transform: translateX(0) !important;
+  z-index: 9999 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%) !important;
+}
+
+/* 4. OVERLAY CORREGIDO */
+.sidebarOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1035; /* Entre topbar (1030) y sidebar (1040) */
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.sidebarOverlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 5. CONTENIDO DEL SIDEBAR - Sin cambios importantes */
+.sidebarBrand {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e9ecef;
+  background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.brandLink {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: #212529;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.brandImage {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: contain;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.brandText {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(45deg, #212529, #495057);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sidebarWrapper {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+  position: relative;
+}
+
+.sidebarNav {
+  padding: 12px 0;
+}
+
+.sidebarMenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navItem {
+  position: relative;
+  margin: 2px 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  color: #495057;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.navLink:hover {
+  color: #007bff;
+  transform: translateX(8px);
+  background: rgba(0,123,255,0.05);
+  box-shadow: 0 4px 12px rgba(0,123,255,0.15);
+}
+
+.navLink.active {
+  background: linear-gradient(135deg, rgba(0,123,255,0.15), rgba(102,16,242,0.1));
+  color: #007bff;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0,123,255,0.2);
+  border: 1px solid rgba(0,123,255,0.2);
+}
+
+.navIcon {
+  font-size: 18px;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.navText {
+  flex: 1;
+  font-weight: inherit;
+  position: relative;
+}
+
+.navArrow {
+  font-size: 14px;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.navItem.menuOpen .navArrow {
+  transform: rotate(90deg);
+  color: #007bff;
+  opacity: 1;
+}
+
+.navTreeview {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-radius: 0 0 12px 12px;
+  margin: 0 12px 8px 12px;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-left: 3px solid #007bff;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.navItem.menuOpen .navTreeview {
+  max-height: 600px;
+  padding: 8px 0;
+}
+
+.navTreeview .navItem {
+  margin: 2px 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.navTreeview .navLink {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #6c757d;
+  background: transparent;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.navTreeview .navLink:hover {
+  background: rgba(0,123,255,0.1);
+  color: #007bff;
+  transform: translateX(6px);
+  box-shadow: 0 2px 8px rgba(0,123,255,0.1);
+}
+
+.navTreeview .navLink.active {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,123,255,0.3);
+  border: none;
+}
+
+.navHeader {
+  padding: 20px 24px 12px 24px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-top: 20px;
+  border-top: 1px solid #e9ecef;
+  position: relative;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+}
+
+.navHeader:first-child {
+  margin-top: 0;
+  border-top: none;
+}
+
+.labelItem {
+  margin: 2px 12px;
+}
+
+.labelItem .navLink {
+  padding: 12px 20px;
+  font-size: 14px;
+  background: rgba(0,123,255,0.05);
+  border: 1px solid rgba(0,123,255,0.1);
+  border-radius: 10px;
+}
+
+.labelItem .navLink:hover {
+  background: rgba(0,123,255,0.1);
+  border-color: rgba(0,123,255,0.2);
+}
+
+/* 6. LOADING STATES */
+.sidebarLoading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  gap: 16px;
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e9ecef;
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 7. RESPONSIVE */
+@media (max-width: 576px) {
+  .appSidebar {
+    max-width: 280px;
+  }
+  
+  .brandText {
+    font-size: 16px;
+  }
+  
+  .navLink {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+  
+  .navIcon {
+    font-size: 16px;
+    width: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .appSidebar {
+    max-width: 260px;
+  }
+  
+  .sidebarBrand {
+    padding: 16px 20px;
+  }
+  
+  .brandImage {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* 8. DEBUGGING HELPER - Solo usar temporalmente */
+.debug {
+  border: 2px solid red !important;
+  background: rgba(255, 0, 0, 0.1) !important;
+}
+
+.debugVisible {
+  transform: translateX(0) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 9999 !important;
+}

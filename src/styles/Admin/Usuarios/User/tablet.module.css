@@ -1,0 +1,309 @@
+/* styles/admin/users/tablet.module.css */
+
+.container {
+  width: 100%;
+  max-width: none;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Tarjeta de filtros - Tablet */
+.filtersCard {
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  margin-bottom: 1rem;
+}
+
+.filtersRow {
+  align-items: end;
+  margin: 0 -0.5rem;
+}
+
+.searchCol {
+  padding: 0 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.filterCol {
+  padding: 0 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.applyCol {
+  padding: 0 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* En tablet, los filtros se reorganizan */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .searchCol {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  
+  .filterCol {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+  
+  .applyCol {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-top: 0.5rem;
+  }
+}
+
+.searchCol .input-group {
+  display: flex;
+  width: 100%;
+}
+
+.searchCol .input-group input {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: 0;
+  font-size: 0.9rem;
+}
+
+.searchCol .input-group button {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 1px solid #ced4da;
+  padding: 0.375rem 0.75rem;
+  min-width: 45px;
+}
+
+/* Tarjeta de tabla - Tablet */
+.tableCard {
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  overflow: hidden;
+}
+
+.tableContainer {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 500px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  margin-bottom: 0;
+  font-size: 0.8rem;
+  min-width: 800px; /* Fuerza scroll horizontal en tablets pequeñas */
+}
+
+.table thead th {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+  color: #495057;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0.6rem 0.5rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 0.6rem 0.5rem;
+  vertical-align: middle;
+  border-top: 1px solid #dee2e6;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* Botones de acción - Más compactos en tablet */
+.table .btn-group {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.table .btn-group .btn {
+  padding: 0.2rem 0.4rem;
+  font-size: 0.7rem;
+  line-height: 1;
+  border-radius: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  transition: all 0.15s ease-in-out;
+}
+
+.table .btn-group .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.15);
+}
+
+.table .btn-group .btn i {
+  font-size: 0.8rem;
+}
+
+/* Badges - Más pequeños en tablet */
+.table .badge {
+  font-size: 0.7rem;
+  padding: 0.3em 0.6em;
+  font-weight: 500;
+  border-radius: 0.3rem;
+}
+
+/* Paginación adaptada para tablet */
+.tableCard .card-footer .pagination {
+  margin: 0;
+  justify-content: center;
+}
+
+.tableCard .card-footer .pagination .page-link {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* Mejoras para touch en tablet */
+.table .btn-group .btn {
+  touch-action: manipulation;
+  min-height: 44px; /* Mínimo recomendado para touch */
+  min-width: 44px;
+}
+
+/* Scrollbars más gruesos para tablet */
+.tableContainer::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.tableContainer::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 6px;
+}
+
+.tableContainer::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 6px;
+}
+
+.tableContainer::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Estados específicos para tablet */
+.table tbody td[colspan] {
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+}
+
+/* Orientación landscape en tablet */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: landscape) {
+  .tableContainer {
+    max-height: 400px;
+  }
+  
+  .table {
+    font-size: 0.85rem;
+  }
+  
+  .table thead th {
+    padding: 0.5rem 0.4rem;
+  }
+  
+  .table tbody td {
+    padding: 0.5rem 0.4rem;
+  }
+}
+
+/* Orientación portrait en tablet */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .searchCol {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 1rem;
+  }
+  
+  .filterCol {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  
+  .applyCol {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-top: 1rem;
+  }
+  
+  .table {
+    min-width: 700px;
+  }
+}
+
+/* Animaciones suaves para tablet */
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.filtersCard,
+.tableCard {
+  animation: slideInFromRight 0.3s ease-out;
+}
+
+/* Espaciado mejorado para tarjetas */
+.filtersCard .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  padding: 0.75rem 1rem;
+}
+
+.filtersCard .card-body {
+  padding: 1rem;
+}
+
+.filtersCard .card-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  padding: 0.75rem 1rem;
+}
+
+.tableCard .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  padding: 0.75rem 1rem;
+}
+
+.tableCard .card-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  padding: 0.75rem 1rem;
+}
+
+/* Mejorar legibilidad en tablets */
+.table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Focus states para accesibilidad en tablet */
+.table tbody tr:focus-within {
+  outline: 2px solid #0d6efd;
+  outline-offset: -2px;
+  background-color: rgba(13, 110, 253, 0.1);
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}

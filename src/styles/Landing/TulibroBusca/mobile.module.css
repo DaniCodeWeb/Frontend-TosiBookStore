@@ -1,0 +1,17 @@
+.searchGroup {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.searchBox,
+.searchHint {
+  width: 100%;
+}
+
+.breakMobile {
+  display: inline;
+}
+
+.grid {
+  grid-template-columns: 1fr;
+}

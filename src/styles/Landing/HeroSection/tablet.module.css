@@ -1,0 +1,269 @@
+/* HeroSection - Estilos Tablet */
+
+.heroSection {
+  padding-top: 2rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 600px;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.192);
+}
+
+.carouselSectionFullWidth {
+  width: 100% !important;
+  margin-left: 0 !important;
+}
+
+.carouselContainerMobile {
+  position: relative;
+  z-index: 5;
+}
+
+/* Contenedor principal - una sola columna en tablet */
+.heroContainer {
+  display: block;
+  width: 100%;
+  min-height: 500px;
+}
+
+/* === SECCIÓN DEL CARD (OCULTA EN TABLET) === */
+.cardSection {
+  display: none;
+}
+
+.cardContainer {
+  display: none;
+}
+
+/* === SECCIÓN DEL CARRUSEL (OCUPA TODA LA PANTALLA) === */
+.carouselSection {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #818cf8;
+  min-height: 500px;
+  width: 100%;
+  /* Evitar scroll horizontal */
+  touch-action: pan-y;
+}
+
+/* Imagen de fondo para toda la sección */
+.backgroundImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/src/assets/img/landing/fondoPrin.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.5;
+  /* Evitar movimiento del fondo */
+  pointer-events: none;
+}
+
+.backgroundOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(99, 102, 241, 0.2);
+  /* Evitar movimiento del overlay */
+  pointer-events: none;
+}
+
+/* Contenido del carrusel */
+.carouselContent {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem 1rem; /* Reducido padding lateral */
+  width: 100%;
+  max-width: 100%;
+}
+
+.titleSection {
+  margin-bottom: 2rem;
+  padding: 0 1.5rem; /* Padding solo para el título */
+}
+
+.mainTitle {
+  color: white;
+  font-size: 1.875rem; /* Reducido para tablet */
+  font-weight: 300;
+  font-style: italic;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.titleBreak {
+  display: block;
+}
+
+.highlightText {
+  font-weight: 500;
+}
+
+/* CARRUSEL CON ANCHO LIMITADO PARA EVITAR BOTONES CORTADOS */
+.carouselContainer {
+  border-radius: 0.75rem;
+  position: relative;
+  margin-bottom: 50px; /* Más espacio para las flechas e indicadores */
+  width: 90%; /* Limitar a 85% del ancho para tablets */
+  max-width: 800px; /* Ancho máximo para tablets */
+  margin-left: auto;
+  margin-right: auto;
+  /* Evitar scroll horizontal en el carrusel */
+  overflow: visible;
+}
+
+.carouselPlaceholder {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.carouselText {
+  color: white;
+  font-size: 1.25rem;
+}
+
+/* === ESTILOS PARA FLECHAS DEL CARRUSEL - TABLET === */
+/* Flechas centradas y dentro del área visible */
+.carouselContainer :global(.carousel-control-prev),
+.carouselContainer :global(.carousel-control-next) {
+  position: absolute !important;
+  top: auto !important;
+  bottom: -70px !important; /* Por debajo de las imágenes */
+  width: 60px !important;
+  height: 60px !important;
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-radius: 50% !important;
+  border: 2px solid rgba(255, 255, 255, 0.9) !important;
+  z-index: 15 !important;
+  opacity: 0.9 !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Botones centrados respecto al carrusel */
+.carouselContainer :global(.carousel-control-prev) {
+  left: 25% !important; /* Más hacia el centro */
+  transform: translateX(-50%) !important;
+}
+
+.carouselContainer :global(.carousel-control-next) {
+  right: 25% !important; /* Más hacia el centro */
+  transform: translateX(50%) !important;
+}
+
+.carouselContainer :global(.carousel-control-prev:hover),
+.carouselContainer :global(.carousel-control-next:hover),
+.carouselContainer :global(.carousel-control-prev:active),
+.carouselContainer :global(.carousel-control-next:active) {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  opacity: 1 !important;
+  transform: translateX(-50%) scale(1.1) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+.carouselContainer :global(.carousel-control-next:hover),
+.carouselContainer :global(.carousel-control-next:active) {
+  transform: translateX(50%) scale(1.1) !important;
+}
+
+/* Iconos de las flechas */
+.carouselContainer :global(.carousel-control-prev-icon),
+.carouselContainer :global(.carousel-control-next-icon) {
+  filter: invert(0.2) !important; /* Hace los iconos más oscuros */
+  width: 26px !important;
+  height: 26px !important;
+}
+
+/* Indicadores del carrusel - más abajo que las flechas */
+.carouselContainer :global(.carousel-indicators) {
+  position: absolute !important;
+  bottom: -115px !important; /* Más abajo que las flechas */
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  margin-bottom: 0 !important;
+  width: auto !important;
+}
+
+.carouselContainer :global(.carousel-indicators button) {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+  border: 2px solid rgba(255, 255, 255, 0.8) !important;
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 50% !important;
+  margin: 0 10px !important;
+}
+
+.carouselContainer :global(.carousel-indicators button.active) {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  transform: scale(1.2) !important;
+}
+
+/* === DECORACIONES === */
+.topStarDecoration {
+  position: absolute;
+  top: 3rem;
+  right: 2rem;
+  z-index: 20;
+}
+
+.topStar {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.bottomLeftDecoration {
+  display: block;
+  position: absolute;
+  bottom: 3rem;
+  left: 2rem;
+  z-index: 20;
+}
+
+.bottomRightDecoration {
+  display: block;
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 20;
+}
+
+.bottomLeftStar {
+  width: 1rem;
+  height: 1rem;
+}
+
+.decorationCurve {
+  width: 6rem;
+  height: 4rem;
+}
+
+/* === PREVENIR SCROLL HORIZONTAL === */
+/* Asegurar que nada cause scroll horizontal */
+.heroSection * {
+  box-sizing: border-box;
+}
+
+/* Ocultar posible overflow en tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+  body {
+    overflow-x: hidden;
+  }
+  
+  .heroSection {
+    overflow-x: hidden;
+    width: 100vw;
+    max-width: 100vw;
+  }
+}

@@ -1,0 +1,324 @@
+---
+// File: src/pages/perfil/perfilUsuario.astro
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { datosPerfil } from '../../../data/perfil/datosPerfil';
+import PerfilUsuario from '../../../components/Perfil/PerfilUsuario';
+---
+
+<MainLayout 
+  titulo="Mi Perfil - Tienda de Libros"
+  descripcion="Gestiona tu perfil, revisa tu biblioteca personal, estadísticas de lectura y descubre nuevas recomendaciones basadas en tus preferencias."
+  palabrasClave="perfil usuario, mi biblioteca, estadísticas lectura, recomendaciones libros, cuenta usuario, TOSI"
+>
+  <PerfilUsuario 
+    client:load 
+    infoPerfil={datosPerfil}
+  />
+</MainLayout>
+
+<script>
+  // Extend Window interface for global functions
+  declare global {
+    interface Window {
+      actualizarProgresoLibro: (libroId: string, nuevoProgreso: number) => void;
+      marcarLibroCompletado: (libroId: string, rating?: number) => void;
+      abrirModalEditarPerfil: () => void;
+      abrirConfiguracion: () => void;
+    }
+  }
+
+  // Script para funcionalidades adicionales del perfil
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('Perfil de usuario cargado');
+    
+    // Manejar acciones del perfil
+    const manejarAccionesPerfil = () => {
+      // Botón editar perfil
+      const botonEditar = document.querySelector('[data-action="edit-profile"]');
+      if (botonEditar) {
+        botonEditar.addEventListener('click', () => {
+          console.log('Editando perfil...');
+          // Aquí puedes abrir un modal o redirigir a página de edición
+          
+          // Analítica para edición de perfil
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'edit_profile_click', {
+              source: 'user_profile'
+            });
+          }
+        });
+      }
+
+      // Botón configuración
+      const botonConfig = document.querySelector('[data-action="settings"]');
+      if (botonConfig) {
+        botonConfig.addEventListener('click', () => {
+          console.log('Abriendo configuración...');
+          // Aquí puedes abrir configuración
+          
+          // Analítica para configuración
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'settings_click', {
+              source: 'user_profile'
+            });
+          }
+        });
+      }
+
+      // Seguimiento de clics en libros
+      const libros = document.querySelectorAll('[data-book-id]');
+      libros.forEach(libro => {
+        libro.addEventListener('click', (e) => {
+          const bookId = libro.getAttribute('data-book-id');
+          console.log('Libro clickeado:', bookId);
+          
+          // Analítica o tracking si es necesario
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'book_view', {
+              book_id: bookId,
+              source: 'user_profile'
+            });
+          }
+        });
+      });
+
+      // Seguimiento de clics en recomendaciones
+      const recomendaciones = document.querySelectorAll('[data-recommendation-id]');
+      recomendaciones.forEach(recomendacion => {
+        recomendacion.addEventListener('click', (e) => {
+          const bookId = recomendacion.getAttribute('data-recommendation-id');
+          console.log('Recomendación clickeada:', bookId);
+          
+          // Analítica para recomendaciones
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'recommendation_click', {
+              book_id: bookId,
+              source: 'user_profile'
+            });
+          }
+        });
+      });
+
+      // Manejo de enlaces "Ver todos" y "Explorar más"
+      const enlaceVerTodos = document.querySelector('[data-action="view-all-books"]');
+      if (enlaceVerTodos) {
+        enlaceVerTodos.addEventListener('click', () => {
+          console.log('Ver todos los libros');
+          
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'view_all_books', {
+              source: 'user_profile'
+            });
+          }
+        });
+      }
+
+      const enlaceExplorar = document.querySelector('[data-action="explore-more"]');
+      if (enlaceExplorar) {
+        enlaceExplorar.addEventListener('click', () => {
+          console.log('Explorar más libros');
+          
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'explore_more_books', {
+              source: 'user_profile'
+            });
+          }
+        });
+      }
+    };
+
+    // Inicializar acciones después de que el componente se hidrate
+    setTimeout(manejarAccionesPerfil, 1000);
+    
+    // Analítica de página
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'page_view', {
+        page_title: 'Perfil de Usuario',
+        page_location: window.location.href
+      });
+    }
+
+    // Detectar cambios en el progreso de lectura (si implementas funcionalidad en tiempo real)
+    const observarProgreso = () => {
+      const barrasProgreso = document.querySelectorAll('[data-progress-bar]');
+      barrasProgreso.forEach(barra => {
+        // Observar cambios en las barras de progreso
+        const observer = new MutationObserver((mutations) => {
+          mutations.forEach((mutation) => {
+            if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
+              console.log('Progreso actualizado');
+            }
+          });
+        });
+        
+        observer.observe(barra, { attributes: true });
+      });
+    };
+
+    observarProgreso();
+
+    // Manejo de errores de imágenes
+    const manejarImagenes = () => {
+      const imagenes = document.querySelectorAll('img[src*="landing"]');
+      imagenes.forEach(img => {
+        img.addEventListener('error', (e) => {
+          const target = e.target as HTMLImageElement;
+          if (target) {
+            console.log('Error cargando imagen:', target.src);
+            // Imagen placeholder si falla la carga
+            target.src = '/placeholder-book.jpg';
+          }
+        });
+      });
+    };
+
+    setTimeout(manejarImagenes, 500);
+
+    // Función para actualizar progreso de lectura en tiempo real
+    window.actualizarProgresoLibro = (libroId: string, nuevoProgreso: number) => {
+      const barraProgreso = document.querySelector(`[data-book-id="${libroId}"] [data-progress-bar]`) as HTMLElement;
+      const textoProgreso = document.querySelector(`[data-book-id="${libroId}"] [data-progress-text]`) as HTMLElement;
+      
+      if (barraProgreso && textoProgreso) {
+        barraProgreso.style.width = `${nuevoProgreso}%`;
+        textoProgreso.textContent = `${nuevoProgreso}%`;
+        
+        console.log(`Progreso actualizado para libro ${libroId}: ${nuevoProgreso}%`);
+        
+        // Analítica de progreso
+        if (typeof gtag !== 'undefined') {
+          gtag('event', 'reading_progress_update', {
+            book_id: libroId,
+            progress: nuevoProgreso
+          });
+        }
+      }
+    };
+
+    // Función para marcar libro como completado
+    window.marcarLibroCompletado = (libroId: string, rating: number = 5) => {
+      const libroElement = document.querySelector(`[data-book-id="${libroId}"]`);
+      if (libroElement) {
+        // Aquí puedes actualizar la UI para mostrar el libro como completado
+        console.log(`Libro ${libroId} marcado como completado con rating ${rating}`);
+        
+        // Analítica de libro completado
+        if (typeof gtag !== 'undefined') {
+          gtag('event', 'book_completed', {
+            book_id: libroId,
+            rating: rating
+          });
+        }
+      }
+    };
+  });
+
+  // Función global para abrir modal de edición de perfil
+  window.abrirModalEditarPerfil = () => {
+    console.log('Abriendo modal de edición de perfil');
+    // Implementar modal aquí
+  };
+
+  // Función global para abrir configuración
+  window.abrirConfiguracion = () => {
+    console.log('Abriendo página de configuración');
+    // Redirigir a página de configuración
+    window.location.href = '/perfil/configuracion';
+  };
+</script>
+
+<style>
+  /* Estilos adicionales específicos para la página si los necesitas */
+  :root {
+    --perfil-gradient-from: #3b82f6;
+    --perfil-gradient-to: #8b5cf6;
+  }
+
+  /* Animaciones suaves para elementos del perfil */
+  .perfil-fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Hover effects adicionales */
+  .libro-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  /* Animación para las barras de progreso */
+  @keyframes progressAnimation {
+    from {
+      width: 0%;
+    }
+    to {
+      width: var(--progress-width);
+    }
+  }
+
+  .progress-animated {
+    animation: progressAnimation 1s ease-out;
+  }
+
+  /* Estilos para estados de hover en cards */
+  .card-hover {
+    transition: all 0.3s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Animación de loading para imágenes */
+  .image-loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+  }
+
+  @keyframes loading {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .perfil-fade-in {
+      animation-duration: 0.4s;
+    }
+  }
+
+  /* Accessibility improvements */
+  @media (prefers-reduced-motion: reduce) {
+    .perfil-fade-in,
+    .libro-hover,
+    .card-hover,
+    .progress-animated {
+      animation: none;
+      transition: none;
+    }
+  }
+
+  /* Focus styles for better accessibility */
+  button:focus,
+  a:focus {
+    outline: 2px solid var(--perfil-gradient-from);
+    outline-offset: 2px;
+  }
+</style>

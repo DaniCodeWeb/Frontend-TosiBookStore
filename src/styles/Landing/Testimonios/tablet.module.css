@@ -1,0 +1,57 @@
+/* tablet.module.css */
+.sectionWrapper {
+  width: 100%;
+  background: #f1f5f9;
+  font-family: "Inter", sans-serif;
+  padding: 3rem 0; /* Padding intermedio */
+}
+
+.container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem; /* Padding intermedio */
+}
+
+.title {
+  text-align: center;
+  font-size: 2.25rem; /* Tamaño intermedio */
+  font-weight: 800;
+  margin-bottom: 2.5rem;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablet */
+  gap: 1.75rem; /* Espacio intermedio */
+}
+
+.testimonialCard {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  max-width: 100%; /* Prevenir desbordamiento */
+}
+
+.testimonialHeader {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.avatar {
+  width: 2.75rem; /* Tamaño intermedio */
+  height: 2.75rem;
+  border-radius: 50%;
+  margin-right: 0.875rem;
+}
+
+.testimonialText {
+  font-size: 0.84375rem; /* Tamaño intermedio */
+  line-height: 1.55;
+}

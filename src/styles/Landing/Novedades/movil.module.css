@@ -1,0 +1,189 @@
+/* src/styles/Novedades/mobile.module.css */
+.sectionWrapper {
+  padding: 3rem 1rem;
+  background: #ffffff;
+  font-family: "Inter", sans-serif;
+}
+
+.container {
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.title {
+  text-align: center;
+  font-size: 1.75rem;     /* ≈28 px */
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: #0f172a;         /* slate‑900 */
+}
+
+/* ---------- Grid principal ---------- */
+.gridWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ---------- Tarjeta informativa ---------- */
+.infoCard {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.infoTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1d4ed8;         /* blue‑700 */
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.imageWrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.rotatingImage {
+  width: 9rem;
+  height: 9rem;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  transform: rotate(-3deg);
+  transition: transform 0.3s;
+}
+
+.imageWrapper:hover .rotatingImage {
+  transform: rotate(0deg);
+}
+
+.paragraph {
+  font-size: 0.9375rem;
+  color: #475569;         /* slate‑600 */
+  text-align: center;
+  line-height: 1.5;
+}
+
+.buttonWrapper {
+  margin-top: auto;
+}
+
+.subscribeButton {
+  width: 100%;
+  padding-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #2563eb;
+  color: #2563eb;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  background: transparent;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.subscribeButton:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* ---------- Grid de libros ---------- */
+.booksGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.bookCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.imageContainer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  width: 100%;
+  height: 14rem;
+}
+
+.bookImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: background 0.3s, opacity 0.3s;
+}
+
+.imageContainer:hover .bookImage {
+  transform: scale(1.08);
+}
+
+.imageContainer:hover .overlay {
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 1;
+}
+
+.detailsButton {
+  background: #ffffff;
+  color: #1e293b;         /* slate‑800 */
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.bookTitle {
+  font-size: 1.125rem;    /* 18 px */
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.bookAuthor {
+  font-size: 0.9375rem;
+  color: #64748b;         /* slate‑500 */
+}
+
+.bookPrice {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1d4ed8;         /* blue‑700 */
+}
+
+/* ---------- Enlace “ver todas” ---------- */
+.seeAllWrapper {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.seeAllButton {
+  display: inline-block;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.9rem 2.5rem;
+  border-radius: 0.5rem;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.seeAllButton:hover {
+  background: #1e40af;    /* blue‑800 */
+  transform: translateY(-2px);
+}
