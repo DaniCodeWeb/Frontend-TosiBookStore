@@ -1,9 +1,9 @@
 ---
-import Navbar from '../components/NavBar/NavBar.astro';
-import Footer from '../components/Footer/PieDePagina.astro';
-import MainResponsiveWrapper from '../components/MainLayout/MainLayout';
-import BookModalManager from '../components/Libros/Modal/BookModalManager';
-import ReservationModalManager from '../components/lading/ModalReservas/ReservationModalManager'; // ✅ Ruta corregida
+import Navbar from '../components/shared/NavBar/NavBar.astro';
+import Footer from '../components/landing/Footer/PieDePagina';
+import MainResponsiveWrapper from '../components/shared/MainLayout/MainLayout';
+import BookModalManager from '../components/landing/ListaLibros/Modal/BookModalManager';
+import ReservationModalManager from '@/components/landing/ModalReservas/ReservationModalManager';
 import { obtenerUrlCanonica } from '../utils/seo/obtenerUrlCanonica';
 import { obtenerTituloCompleto } from '../utils/seo/obtenerTituloCompleto';
 import { crearUrlSegura } from '../utils/seo/crearUrlSegura';

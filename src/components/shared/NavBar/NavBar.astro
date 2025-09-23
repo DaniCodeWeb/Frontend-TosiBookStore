@@ -1,0 +1,41 @@
+---
+import { navbarData } from '../../../data/navbarData';
+import AuthModalManager from '../../shared/auth/authModal';
+import NavBarResponsive from '../NavBar/NavBar';
+
+const { pathname } = Astro.url;
+const isHomePage = pathname === '/' || pathname === '/index.html';
+---
+
+<NavBarResponsive 
+  client:load 
+  navbarData={navbarData}
+  isHomePage={isHomePage}
+  
+/>
+
+<!-- Auth Modal Manager - Astro Island -->
+<AuthModalManager client:load />
+
+<script>
+  import '../../../scripts/navbar';
+
+  // Extend the Window interface to include openAuthModal
+  declare global {
+    interface Window {
+      openAuthModal?: (action: string) => void;
+    }
+  }
+  
+  // Sync mobile login button with desktop
+  document.addEventListener('DOMContentLoaded', () => {
+    const mobileLoginBtn = document.getElementById('mobile-login-button');
+    if (mobileLoginBtn) {
+      mobileLoginBtn.addEventListener('click', () => {
+        if (window.openAuthModal) {
+          window.openAuthModal('login');
+        }
+      });
+    }
+  });
+</script>
